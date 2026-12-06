@@ -6,6 +6,7 @@ import About from '../components/About'
 import Services from '../components/Services'
 import Projects from '../components/Projects'
 import Skills from '../components/Skills'
+import Journey from '../components/Journey'
 import ChallengeCatalog from '../components/ChallengeCatalog'
 import Contact from '../components/Contact'
 import { scrollToSection } from '../utils'
@@ -33,6 +34,7 @@ export default function Home() {
         <EditorialSection />
       </Suspense>
       <Skills />
+      <Journey />
       <ChallengeCatalog />
       <Contact />
     </main>

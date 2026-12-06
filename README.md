@@ -5,7 +5,7 @@ Version React (Vite) du portfolio :
 - **Bilingue FR / EN** et **mode clair / sombre** (initialisé selon `prefers-color-scheme`, puis choix mémorisés, avec mise à jour de `theme-color`)
 - **Palette** : noir profond, bleu nuit, bleu électrique, cyan (tokens en haut de `src/styles/global.css`)
 - **Accessibilité** : lien d’évitement vers le contenu principal, bandeau défilant pausable et respectueux de `prefers-reduced-motion`, contrastes conformes WCAG AA
-- **Sections** : Accueil (badge de disponibilité), À propos (résumé et détails dépliables), Services, Projets (statuts et liens), Actualités (affichées dès qu’une entrée existe), Compétences (niveaux textuels), Défis interactifs, Contact (formulaire avec anti-spam honeypot, lien CV et contacts directs)
+- **Sections** : Accueil (badge de disponibilité), À propos (résumé et détails dépliables), Services, Projets (statuts et liens), Actualités (affichées dès qu’une entrée existe), Compétences (niveaux textuels), Parcours (timeline de badges), Défis interactifs, Contact (formulaire avec anti-spam honeypot, lien CV et contacts directs)
 - **Défis** : trouver les bugs dans des programmes Arduino ou des pages Web (score, chrono, record local)
 - **Mini-applications** en chargement différé (`lazy` + `Suspense`) : Lettres Mystères (avec classement Supabase temps réel) et Calculateur de prêt
 - Formulaire de contact (Formspree), images WebP optimisées, transitions animées (`framer-motion`)
@@ -69,10 +69,16 @@ Pour vérifier le site dans Google Search Console :
 | Je veux changer…                                                    | Fichier |
 | ------------------------------------------------------------------- | ------- |
 | Textes FR / EN                                                      | `src/i18n/fr.js`, `src/i18n/en.js` |
-| Disponibilité (`AVAILABLE`), projets, compétences, CV, contact direct, liens | `src/data/content.js` |
+| Disponibilité (`AVAILABLE`), projets, compétences, parcours (`journey`), CV, contact direct, liens | `src/data/content.js` |
 | Code et bugs des défis                                              | `src/data/challenge.js` |
 | Couleurs                                                            | haut de `src/styles/global.css` |
-| Images et CV                                                        | `public/images/`, `public/documents/cv.pdf` |
+| Images, badges et CV                                                | `public/images/`, `public/images/badges/`, `public/documents/cv.pdf` |
+
+### Ajouter un badge au parcours
+
+1. Placez l’image WebP du badge dans `public/images/badges/`.
+2. Ajoutez une entrée dans le tableau `journey` (trié du plus récent au plus ancien) dans `src/data/content.js` avec `{ id, date, precision: 'day' | 'month', issuer: 'cisco' | 'dclic', image }`.
+3. Ajoutez `title` et `desc` correspondants sous `journey.items.<id>` dans `src/i18n/fr.js` et `src/i18n/en.js`.
 
 La configuration et les étapes d’activation de Decap CMS sont décrites dans [`docs/DECAP-CMS-SETUP.md`](./docs/DECAP-CMS-SETUP.md). L’authentification Turbo doit être configurée avant d’utiliser `/admin/`.
 

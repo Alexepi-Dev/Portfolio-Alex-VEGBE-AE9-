@@ -7,6 +7,7 @@ import {
   FaLightbulb,
   FaNewspaper,
   FaPuzzlePiece,
+  FaRoute,
   FaTools,
   FaUser,
 } from 'react-icons/fa'
@@ -21,6 +22,7 @@ const sectionIcons = [
   { id: 'projets', label: (t) => t.nav.projects, Icon: FaBriefcase },
   { id: 'actualites', label: (t) => t.editorial.news, Icon: FaNewspaper },
   { id: 'competences', label: (t) => t.nav.skills, Icon: FaLightbulb },
+  { id: 'parcours', label: (t) => t.nav.journey, Icon: FaRoute },
   { id: 'defi', label: (t) => t.nav.challenge, Icon: FaPuzzlePiece },
   { id: 'contact', label: (t) => t.nav.contact, Icon: FaEnvelope },
 ]

@@ -26,16 +26,16 @@ export const skillGroups = [
 ]
 
 // Parcours (du plus récent au plus ancien). precision: 'day' | 'month'
-// Ajoutez ici votre formation et vos expériences : { id, date, precision, type: 'badge'|'project', image? }
-// puis les textes correspondants dans i18n/fr.js et en.js (journey.items.<id>).
 export const journey = [
-  { id: 'portfolio', date: '2026-10-01', precision: 'month', type: 'project' },
-  { id: 'attestationFormation', date: '2026-07-15', precision: 'day', type: 'certificate', image: 'images/badge-developpement-web.png', document: 'documents/attestation-formation.pdf' },
-  { id: 'appliquerIa', date: '2026-06-29', precision: 'day', type: 'badge', image: 'images/badge-appliquer-ia.webp' },
-  { id: 'outils', date: '2026-06-29', precision: 'day', type: 'badge', image: 'images/badge-outils.webp' },
-  { id: 'iaModerne', date: '2026-05-28', precision: 'day', type: 'badge', image: 'images/badge-ia-moderne.webp' },
-  { id: 'itEssentials', date: '2026-05-16', precision: 'day', type: 'badge', image: 'images/badge-it-essentials.webp' },
-  { id: 'certificatMarketingDigital', date: '2026-05-01', precision: 'month', type: 'certificate', document: 'documents/certificat-marketing-digital.pdf' },
+  { id: 'ccnaItn', date: '2026-09-14', precision: 'day', issuer: 'cisco', image: 'images/badges/badge-cisco-ccna-itn.webp' },
+  { id: 'htmlEssentials', date: '2026-07-25', precision: 'day', issuer: 'cisco', image: 'images/badges/badge-cisco-html-essentials.webp' },
+  { id: 'computerMobile', date: '2026-06-29', precision: 'day', issuer: 'cisco', image: 'images/badges/badge-cisco-computer-mobile.webp' },
+  // À VÉRIFIER
+  { id: 'resumeAi', date: '2026-06-29', precision: 'day', issuer: 'cisco', image: 'images/badges/badge-cisco-resume-ai.webp' },
+  { id: 'modernAi', date: '2026-05-28', precision: 'day', issuer: 'cisco', image: 'images/badges/badge-cisco-modern-ai.webp' },
+  { id: 'itEssentials', date: '2026-05-16', precision: 'day', issuer: 'cisco', image: 'images/badges/badge-cisco-it-essentials.webp' },
+  { id: 'dclicWebInter', date: '2026-05-01', precision: 'month', issuer: 'dclic', image: 'images/badges/badge-dclic-web-intermediaire.webp' },
+  { id: 'dclicWebDebutant', date: '2025-12-01', precision: 'month', issuer: 'dclic', image: 'images/badges/badge-dclic-web-debutant.webp' },
 ]
 
 export const FORMSPREE_URL = 'https://formspree.io/f/mjggldav'

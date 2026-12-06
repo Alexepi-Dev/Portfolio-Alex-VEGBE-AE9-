@@ -21,7 +21,7 @@ export default function Stats() {
   const items = [
     [physicalProjects.length, t.stats.physical],
     [webProjects.length, t.stats.web],
-    [journey.filter((j) => j.type === 'badge').length, t.stats.badges],
+    [journey.filter((j) => j.issuer === 'cisco').length, t.stats.badges],
   ]
   return (
     <dl className="stats-row">

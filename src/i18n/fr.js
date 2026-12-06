@@ -7,7 +7,7 @@ const fr = {
   marqueePlay: 'Reprendre le défilement',
   marquee: ['Modélisation 3D', 'CAO', 'Impression 3D', 'Découpe laser', 'CNC', 'Arduino', 'C++', 'React', 'JavaScript', 'HTML5 / CSS3', 'Graphisme', 'UI / UX', 'Droit des entreprises & startups', 'Droit du numérique', 'Propriété intellectuelle', 'Legal Design'],
   stats: { physical: 'Objets conçus', web: 'Applications web', badges: 'Badges Cisco' },
-  nav: { label: 'Navigation des sections', home: 'Accueil', about: 'À propos', services: 'Services', projects: 'Projets', skills: 'Compétences', challenge: 'Défi', contact: 'Contact' },
+  nav: { label: 'Navigation des sections', home: 'Accueil', about: 'À propos', services: 'Services', projects: 'Projets', skills: 'Compétences', journey: 'Parcours', challenge: 'Défi', contact: 'Contact' },
   editorial: {
     news: 'Actualités',
     articles: 'Articles',
@@ -131,6 +131,20 @@ const fr = {
       businessLaw: 'Droit des entreprises & startups',
       digitalLaw: 'Droit du numérique & propriété intellectuelle',
       legalDesign: 'Legal Design & conseil Maker',
+    },
+  },
+  journey: {
+    title: 'Mon parcours',
+    issuers: { cisco: 'Cisco Networking Academy', dclic: 'D-CLIC · OIF' },
+    items: {
+      ccnaItn: { title: 'CCNA : Introduction to Networks', desc: 'Configuration de commutateurs et de routeurs, adressage IPv4/IPv6, modèle OSI et dépannage d’un petit réseau.' },
+      htmlEssentials: { title: 'HTML Essentials', desc: 'Pages HTML sémantiques et accessibles, formulaires, liens et multimédia.' },
+      computerMobile: { title: 'Using Computer and Mobile Devices', desc: 'Notions fondamentales d’informatique, de logiciels et de réseaux.' },
+      resumeAi: { title: 'Build Your Resume with AI', desc: 'Rédaction d’un CV avec l’aide de l’intelligence artificielle.' },
+      modernAi: { title: 'Introduction to Modern AI', desc: 'Bases de l’IA et du machine learning, fonctionnement des LLM, prompts et chatbots.' },
+      itEssentials: { title: 'IT Essentials', desc: 'Assemblage, configuration et dépannage d’ordinateurs, systèmes d’exploitation et sécurité de base.' },
+      dclicWebInter: { title: 'Développement Web – Intermédiaire', desc: 'Badge « Métiers du numérique » de D-CLIC, avec l’Organisation internationale de la Francophonie (MNDWP2).' },
+      dclicWebDebutant: { title: 'Développement Web – Débutant', desc: 'Badge « Métiers du numérique » de D-CLIC, avec l’Organisation internationale de la Francophonie (MNDWP1).' },
     },
   },
   challenge: {

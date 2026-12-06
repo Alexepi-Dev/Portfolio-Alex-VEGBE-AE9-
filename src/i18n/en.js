@@ -7,7 +7,7 @@ const en = {
   marqueePlay: 'Resume scrolling',
   marquee: ['3D modelling', 'CAD', '3D printing', 'Laser cutting', 'CNC', 'Arduino', 'C++', 'React', 'JavaScript', 'HTML5 / CSS3', 'Graphic design', 'UI / UX', 'Business & startup law', 'Digital law', 'Intellectual property', 'Legal Design'],
   stats: { physical: 'Objects designed', web: 'Web apps', badges: 'Cisco badges' },
-  nav: { label: 'Section navigation', home: 'Home', about: 'About', services: 'Services', projects: 'Projects', skills: 'Skills', challenge: 'Challenge', contact: 'Contact' },
+  nav: { label: 'Section navigation', home: 'Home', about: 'About', services: 'Services', projects: 'Projects', skills: 'Skills', journey: 'Journey', challenge: 'Challenge', contact: 'Contact' },
   editorial: {
     news: 'News',
     articles: 'Articles',
@@ -131,6 +131,20 @@ const en = {
       businessLaw: 'Business & startup law',
       digitalLaw: 'Digital law & intellectual property',
       legalDesign: 'Legal Design & maker advisory',
+    },
+  },
+  journey: {
+    title: 'My journey',
+    issuers: { cisco: 'Cisco Networking Academy', dclic: 'D-CLIC · OIF' },
+    items: {
+      ccnaItn: { title: 'CCNA: Introduction to Networks', desc: 'Switch and router configuration, IPv4/IPv6 addressing, the OSI model and small-network troubleshooting.' },
+      htmlEssentials: { title: 'HTML Essentials', desc: 'Semantic and accessible HTML pages, forms, links and multimedia.' },
+      computerMobile: { title: 'Using Computer and Mobile Devices', desc: 'Core concepts of computing, software and networking.' },
+      resumeAi: { title: 'Build Your Resume with AI', desc: 'Writing and structuring a CV with artificial intelligence assistance.' },
+      modernAi: { title: 'Introduction to Modern AI', desc: 'Foundations of AI and machine learning, how LLMs work, prompting and chatbots.' },
+      itEssentials: { title: 'IT Essentials', desc: 'PC assembly, configuration and troubleshooting, operating systems and basic security.' },
+      dclicWebInter: { title: 'Web Development – Intermediate', desc: 'D-CLIC “Digital Careers” badge with the International Organisation of La Francophonie (MNDWP2).' },
+      dclicWebDebutant: { title: 'Web Development – Beginner', desc: 'D-CLIC “Digital Careers” badge with the International Organisation of La Francophonie (MNDWP1).' },
     },
   },
   challenge: {
