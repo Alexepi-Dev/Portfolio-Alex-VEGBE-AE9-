@@ -34,7 +34,7 @@ export default function ProjectCard({ project, kind, index }) {
 
       {project.image && (
         <div className="project-image-container">
-          <img src={asset(project.image)} alt={txt.alt || txt.title} loading="lazy" />
+          <img src={asset(project.image)} alt={txt.alt || txt.title} width={project.width} height={project.height} loading="lazy" />
         </div>
       )}
 

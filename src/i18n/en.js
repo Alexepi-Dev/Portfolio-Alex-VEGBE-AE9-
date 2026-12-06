@@ -1,6 +1,6 @@
 const en = {
   meta: { lang: 'en', locale: 'en-GB' },
-  ui: { langLabel: 'Change language', themeToDark: 'Switch to dark mode', themeToLight: 'Switch to light mode', backToTop: 'Back to top', backToProjects: 'Back to projects' },
+  ui: { langLabel: 'Change language', themeToDark: 'Switch to dark mode', themeToLight: 'Switch to light mode', backToTop: 'Back to top', backToProjects: 'Back to projects', loading: 'Loading page…' },
   labels: { about: '/ ABOUT', projects: '/ SELECTED PROJECTS', services: '/ SERVICES', skills: '/ SKILLS', badges: '/ BADGES' },
   marqueeLabel: 'Tools and know-how',
   marquee: ['3D modelling', 'CAD', '3D printing', 'Laser cutting', 'CNC', 'Arduino', 'C++', 'React', 'JavaScript', 'HTML5 / CSS3', 'Graphic design', 'UI / UX', 'Business & startup law', 'Digital law', 'Intellectual property', 'Legal Design'],

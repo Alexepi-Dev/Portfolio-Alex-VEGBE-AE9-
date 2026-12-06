@@ -6,13 +6,13 @@ import SectionNavigation from './components/SectionNavigation'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import Home from './pages/Home'
-import AnagramGame from './pages/AnagramGame'
-import LoanCalculator from './pages/LoanCalculator'
-import Challenge from './components/Challenge'
 import { useSettings } from './context/SettingsContext'
 import { addGoogleVerification, setPageSeo, setPersonStructuredData } from './services/seo'
 
 const EditorialPage = lazy(() => import('./pages/EditorialPage'))
+const AnagramGame = lazy(() => import('./pages/AnagramGame'))
+const LoanCalculator = lazy(() => import('./pages/LoanCalculator'))
+const Challenge = lazy(() => import('./components/Challenge'))
 
 const pageVariants = {
   initial: { opacity: 0, y: 24 },
@@ -24,11 +24,11 @@ function Page({ children }) {
   return <motion.div variants={pageVariants} initial="initial" animate="enter" exit="exit">{children}</motion.div>
 }
 
-function EditorialLoading() {
+function PageLoading() {
   const { t } = useSettings()
   return (
-    <main className="editorial-page container" aria-live="polite">
-      <p className="editorial-empty">{t.editorial.loading}</p>
+    <main className="editorial-page container" role="status" aria-live="polite">
+      <p className="editorial-empty">{t.ui.loading}</p>
     </main>
   )
 }
@@ -63,14 +63,14 @@ export default function App() {
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Home /></Page>} />
-          <Route path="/actualites" element={<Page><Suspense fallback={<EditorialLoading />}><EditorialPage type="actualites" /></Suspense></Page>} />
-          <Route path="/actualites/:slug" element={<Page><Suspense fallback={<EditorialLoading />}><EditorialPage type="actualites" /></Suspense></Page>} />
-          <Route path="/articles" element={<Page><Suspense fallback={<EditorialLoading />}><EditorialPage type="articles" /></Suspense></Page>} />
-          <Route path="/articles/:slug" element={<Page><Suspense fallback={<EditorialLoading />}><EditorialPage type="articles" /></Suspense></Page>} />
-          <Route path="/lettres-mysteres" element={<Page><AnagramGame /></Page>} />
-          <Route path="/calculateur-pret" element={<Page><LoanCalculator /></Page>} />
-          <Route path="/defis/arduino" element={<Page><Challenge challengeId="arduino" /></Page>} />
-          <Route path="/defis/creation-web" element={<Page><Challenge challengeId="web" /></Page>} />
+          <Route path="/actualites" element={<Page><Suspense fallback={<PageLoading />}><EditorialPage type="actualites" /></Suspense></Page>} />
+          <Route path="/actualites/:slug" element={<Page><Suspense fallback={<PageLoading />}><EditorialPage type="actualites" /></Suspense></Page>} />
+          <Route path="/articles" element={<Page><Suspense fallback={<PageLoading />}><EditorialPage type="articles" /></Suspense></Page>} />
+          <Route path="/articles/:slug" element={<Page><Suspense fallback={<PageLoading />}><EditorialPage type="articles" /></Suspense></Page>} />
+          <Route path="/lettres-mysteres" element={<Page><Suspense fallback={<PageLoading />}><AnagramGame /></Suspense></Page>} />
+          <Route path="/calculateur-pret" element={<Page><Suspense fallback={<PageLoading />}><LoanCalculator /></Suspense></Page>} />
+          <Route path="/defis/arduino" element={<Page><Suspense fallback={<PageLoading />}><Challenge challengeId="arduino" /></Suspense></Page>} />
+          <Route path="/defis/creation-web" element={<Page><Suspense fallback={<PageLoading />}><Challenge challengeId="web" /></Suspense></Page>} />
           <Route path="*" element={<Page><Home /></Page>} />
         </Routes>
       </AnimatePresence>

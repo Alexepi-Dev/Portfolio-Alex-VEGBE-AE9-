@@ -196,7 +196,7 @@ export default function AnagramGame() {
 
   return (
     <AppShell
-      title={<img className="anagram-logo" src={asset('images/lettres-mysteres-logo-v2.png')} alt={g.title} width="1254" height="1254" />}
+      title={<img className="anagram-logo" src={asset('images/lettres-mysteres-logo-v2.webp')} alt={g.title} width="900" height="900" />}
       className="anagram-page"
     >
       <div className={`game anagram-game ${flash ? 'flash' : ''}`}>

@@ -10,7 +10,7 @@ export default function About() {
     <section id="apropos" className="about container">
       <Reveal className="about-image">
         <div className="circle-img">
-          <img src={asset('images/alex.png')} alt={t.about.imageAlt} width="900" height="900" loading="lazy" />
+          <img src={asset('images/alex.webp')} alt={t.about.imageAlt} width="900" height="900" loading="lazy" />
         </div>
       </Reveal>
       <Reveal className="about-content" delay={0.1}>

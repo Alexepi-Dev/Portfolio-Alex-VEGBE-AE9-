@@ -1,6 +1,6 @@
 const fr = {
   meta: { lang: 'fr', locale: 'fr-FR' },
-  ui: { langLabel: 'Changer de langue', themeToDark: 'Passer en mode sombre', themeToLight: 'Passer en mode clair', backToTop: 'Retour en haut', backToProjects: 'Retour aux projets' },
+  ui: { langLabel: 'Changer de langue', themeToDark: 'Passer en mode sombre', themeToLight: 'Passer en mode clair', backToTop: 'Retour en haut', backToProjects: 'Retour aux projets', loading: 'Chargement de la page…' },
   labels: { about: '/ À PROPOS', projects: '/ PROJETS CHOISIS', services: '/ SERVICES', skills: '/ COMPÉTENCES', badges: '/ BADGES' },
   marqueeLabel: 'Outils et savoir-faire',
   marquee: ['Modélisation 3D', 'CAO', 'Impression 3D', 'Découpe laser', 'CNC', 'Arduino', 'C++', 'React', 'JavaScript', 'HTML5 / CSS3', 'Graphisme', 'UI / UX', 'Droit des entreprises & startups', 'Droit du numérique', 'Propriété intellectuelle', 'Legal Design'],
@@ -168,7 +168,7 @@ const fr = {
     errorGeneric: "Erreur lors de l'envoi. Veuillez réessayer.",
     errorNetwork: 'Erreur de connexion. Vérifiez votre réseau.',
   },
-  footer: { rights: '© 2026 Alex K. VEGBE', signature: 'Codé avec ♥ et beaucoup de café' },
+  footer: { rights: '© 2026 Alex K. VEGBE', signature: 'Codé avec beaucoup de café' },
   apps: {
     back: '← Retour aux projets',
     game: {

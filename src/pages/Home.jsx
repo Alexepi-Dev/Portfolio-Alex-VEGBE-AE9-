@@ -7,7 +7,7 @@ import About from '../components/About'
 import Services from '../components/Services'
 import Projects from '../components/Projects'
 import Skills from '../components/Skills'
-import { ChallengeCatalog } from '../components/Challenge'
+import ChallengeCatalog from '../components/ChallengeCatalog'
 import Contact from '../components/Contact'
 import { scrollToSection } from '../utils'
 

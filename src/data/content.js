@@ -4,16 +4,16 @@
 export const AVAILABLE = true
 
 export const physicalProjects = [
-  { id: 'pendentif', image: 'images/pendentif.webp', tech: ['cad', 'cadDrafting'] },
-  { id: 'organiseur', image: 'images/organiseur.webp', tech: ['cad', 'product'] },
-  { id: 'veilleuse', image: 'images/veilleuse.webp', tech: ['cnc', 'lamp', 'design'] },
-  { id: 'enseigneFortnite', image: 'images/enseigne-fortnite.png', tech: ['cad', 'electronics', 'design'] },
-  { id: 'enseigneFreeWifi', image: 'images/enseigne-free-wifi.jpg', tech: ['cad', 'electronics', 'design'] },
+  { id: 'pendentif', image: 'images/pendentif.webp', width: 900, height: 983, tech: ['cad', 'cadDrafting'] },
+  { id: 'organiseur', image: 'images/organiseur.webp', width: 720, height: 1280, tech: ['cad', 'product'] },
+  { id: 'veilleuse', image: 'images/veilleuse.webp', width: 900, height: 675, tech: ['cnc', 'lamp', 'design'] },
+  { id: 'enseigneFortnite', image: 'images/enseigne-fortnite.jpg', width: 1151, height: 768, tech: ['cad', 'electronics', 'design'] },
+  { id: 'enseigneFreeWifi', image: 'images/enseigne-free-wifi.jpg', width: 1000, height: 750, tech: ['cad', 'electronics', 'design'] },
 ]
 
 export const webProjects = [
-  { id: 'lettres', route: '/lettres-mysteres', image: 'images/lettres-mysteres-logo-v2.png' },
-  { id: 'pret', route: '/calculateur-pret', image: 'images/calculateur-pret-logo.png' },
+  { id: 'lettres', route: '/lettres-mysteres', image: 'images/lettres-mysteres-logo-v2.webp', width: 900, height: 900 },
+  { id: 'pret', route: '/calculateur-pret', image: 'images/calculateur-pret-logo.webp', width: 1024, height: 559 },
 ]
 
 export const services = ['businessLaw', 'digitalLaw', 'legalDesign', 'cad', 'cnc', 'arduino', 'web']

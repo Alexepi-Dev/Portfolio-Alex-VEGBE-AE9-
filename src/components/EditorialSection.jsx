@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSettings } from '../context/SettingsContext'
-import { editorialContent } from '../services/editorialContent'
+import { loadEditorialCollection } from '../services/editorialContent'
 import SectionHeader from './SectionHeader'
 
 function formatDate(date, lang) {
@@ -12,7 +13,15 @@ function formatDate(date, lang) {
 
 export default function EditorialSection() {
   const { t, lang } = useSettings()
-  const entries = editorialContent.actualites.slice(0, 3)
+  const [entries, setEntries] = useState([])
+
+  useEffect(() => {
+    let active = true
+    loadEditorialCollection('actualites').then((items) => {
+      if (active) setEntries(items.slice(0, 3))
+    })
+    return () => { active = false }
+  }, [])
 
   return (
     <section id="actualites" className="editorial-section container">
@@ -23,7 +32,7 @@ export default function EditorialSection() {
             <article className="editorial-card" key={entry.slug}>
               {entry.cover && (
                 <Link to={`/actualites/${entry.slug}`} className="editorial-card-image">
-                  <img src={entry.cover} alt="" loading="lazy" />
+                  <img src={entry.cover} alt="" width="1400" height="788" loading="lazy" />
                 </Link>
               )}
               <div className="editorial-card-content">

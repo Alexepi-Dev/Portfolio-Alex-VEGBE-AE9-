@@ -48,7 +48,7 @@ export function setPersonStructuredData() {
     name: 'VEGBE Koffi Alex',
     alternateName: 'A.K. VEGBE',
     url: SITE_URL,
-    image: `${SITE_URL}/images/alex.png`,
+    image: `${SITE_URL}/images/alex.webp`,
     jobTitle: ['Concepteur technique', 'Développeur front-end', 'Juriste'],
     sameAs: [
       'https://github.com/Alexepi-Dev',

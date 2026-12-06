@@ -1,17 +1,15 @@
-import { parse as parseYaml } from 'yaml'
-
 const contentFiles = {
   actualites: import.meta.glob('../content/actualites/*.md', {
-    eager: true,
     query: '?raw',
     import: 'default',
   }),
   articles: import.meta.glob('../content/articles/*.md', {
-    eager: true,
     query: '?raw',
     import: 'default',
   }),
 }
+
+const collectionCache = new Map()
 
 function asText(value) {
   return typeof value === 'string' ? value.trim() : ''
@@ -21,8 +19,9 @@ function reportInvalidField(path, field) {
   console.error(`Invalid "${field}" value in editorial content at ${path}.`)
 }
 
-function parseEntry(path, source) {
+export async function parseEntry(path, source) {
   try {
+    const { parse: parseYaml } = await import('yaml')
     const normalizedSource = source.replace(/^\uFEFF/, '')
     const frontMatterMatch = normalizedSource.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
     if (!frontMatterMatch) {
@@ -85,20 +84,31 @@ function parseEntry(path, source) {
   }
 }
 
-function loadEntries(type) {
-  return Object.entries(contentFiles[type])
-    .map(([path, source]) => parseEntry(path, source))
-    .filter(Boolean)
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+export function loadEditorialCollection(type) {
+  if (collectionCache.has(type)) {
+    return collectionCache.get(type)
+  }
+
+  const loaders = Object.entries(contentFiles[type] || {})
+  if (!loaders.length) {
+    const emptyPromise = Promise.resolve([])
+    collectionCache.set(type, emptyPromise)
+    return emptyPromise
+  }
+
+  const promise = Promise.all(
+    loaders.map(async ([path, loadRaw]) => {
+      const source = await loadRaw()
+      return parseEntry(path, source)
+    }),
+  ).then((entries) => entries.filter(Boolean).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)))
+
+  collectionCache.set(type, promise)
+  return promise
 }
 
-export const editorialContent = {
-  actualites: loadEntries('actualites'),
-  articles: loadEntries('articles'),
-}
-
-export function findRelatedEntries(type, currentEntry) {
-  return editorialContent[type]
+export function findRelatedEntries(entries, currentEntry) {
+  return entries
     .filter((entry) => entry.slug !== currentEntry.slug)
     .sort((a, b) => {
       const aMatches = currentEntry.category && a.category === currentEntry.category

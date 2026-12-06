@@ -1,9 +1,9 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 import { useSettings } from '../context/SettingsContext'
-import { editorialContent, findRelatedEntries } from '../services/editorialContent'
+import { findRelatedEntries, loadEditorialCollection } from '../services/editorialContent'
 import { setPageSeo } from '../services/seo'
 
 function formatDate(date, lang) {
@@ -18,7 +18,7 @@ function EntryCard({ entry, type, lang, labels }) {
     <article className="editorial-card">
       {entry.cover && (
         <Link to={`/${type}/${entry.slug}`} className="editorial-card-image">
-          <img src={entry.cover} alt="" loading="lazy" />
+          <img src={entry.cover} alt="" width="1400" height="788" loading="lazy" />
         </Link>
       )}
       <div className="editorial-card-content">
@@ -38,7 +38,20 @@ export default function EditorialPage({ type }) {
   const { t, lang } = useSettings()
   const { slug } = useParams()
   const labels = t.editorial
-  const entries = editorialContent[type]
+  const [entries, setEntries] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let active = true
+    setLoading(true)
+    loadEditorialCollection(type).then((items) => {
+      if (!active) return
+      setEntries(items)
+      setLoading(false)
+    })
+    return () => { active = false }
+  }, [type])
+
   const entry = slug ? entries.find((item) => item.slug === slug) : null
   const collectionLabel = type === 'actualites' ? labels.news : labels.articles
   const sanitizedBody = useMemo(
@@ -47,6 +60,7 @@ export default function EditorialPage({ type }) {
   )
 
   useEffect(() => {
+    if (loading) return undefined
     const previousTitle = document.title
     const descriptionMeta = document.querySelector('meta[name="description"]')
     const previousDescription = descriptionMeta?.content
@@ -68,7 +82,15 @@ export default function EditorialPage({ type }) {
         descriptionMeta.content = previousDescription
       }
     }
-  }, [collectionLabel, entry, labels.articlesDescription, labels.newsDescription, slug, type])
+  }, [collectionLabel, entry, labels.articlesDescription, labels.newsDescription, loading, slug, type])
+
+  if (loading) {
+    return (
+      <main className="editorial-page container" role="status" aria-live="polite">
+        <p className="editorial-empty">{labels.loading}</p>
+      </main>
+    )
+  }
 
   if (slug && !entry) {
     return (
@@ -109,7 +131,7 @@ export default function EditorialPage({ type }) {
     )
   }
 
-  const relatedEntries = findRelatedEntries(type, entry)
+  const relatedEntries = findRelatedEntries(entries, entry)
 
   return (
     <main className="editorial-page editorial-detail container">
@@ -129,7 +151,7 @@ export default function EditorialPage({ type }) {
             </ul>
           )}
           {entry.cover && (
-            <img className="editorial-cover" src={entry.cover} alt={entry.title} />
+            <img className="editorial-cover" src={entry.cover} alt={entry.title} width="1400" height="788" />
           )}
         </header>
         <div className="editorial-body" dangerouslySetInnerHTML={{ __html: sanitizedBody }} />

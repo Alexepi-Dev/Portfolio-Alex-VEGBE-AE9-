@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FaBug, FaClock, FaTimesCircle, FaTrophy, FaRedo, FaEye, FaArrowRight } from 'react-icons/fa'
+import { FaBug, FaClock, FaTimesCircle, FaTrophy, FaRedo, FaEye } from 'react-icons/fa'
 import { useSettings } from '../context/SettingsContext'
 import { fill } from '../i18n'
 import { challengeSets } from '../data/challenge'
 import Reveal from './Reveal'
 
 const bestKey = (challengeId) => challengeId === 'arduino' ? 'challenge_best' : `challenge_best_${challengeId}`
-const challengeRoutes = { arduino: '/defis/arduino', web: '/defis/creation-web' }
 const readBest = (challengeId) => {
   try { return Number(localStorage.getItem(bestKey(challengeId))) || 0 } catch { return 0 }
 }
@@ -50,37 +49,6 @@ function createWebPreviewDocument(lang) {
   <main class="container" id="project"><h2>${copy.heading}</h2><article class="card"><img src="project.jpg"><div><h3>Portfolio créatif</h3><p>${copy.description}</p><a class="button" href="#projects">${copy.button}</a></div></article></main>
 </body>
 </html>`
-}
-
-export function ChallengeCatalog() {
-  const { t } = useSettings()
-  const c = t.challenge
-
-  return (
-    <section id="defi" className="container">
-      <Reveal as="h2" className="section-title">{c.title}</Reveal>
-      <Reveal as="p" className="section-lead" delay={0.05}>{c.subtitle}</Reveal>
-      <div className="challenge-card-grid">
-        {Object.keys(challengeSets).map((id, index) => (
-          <motion.article
-            key={id}
-            className="challenge-card"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            whileHover={{ y: -6 }}
-          >
-            <h3>{c.challengeNames[id]}</h3>
-            <p>{c[challengeSets[id].subtitleKey]}</p>
-            <Link className="btn-link" to={challengeRoutes[id]}>
-              {c.openChallenge} <FaArrowRight aria-hidden="true" />
-            </Link>
-          </motion.article>
-        ))}
-      </div>
-    </section>
-  )
 }
 
 export default function Challenge({ challengeId }) {

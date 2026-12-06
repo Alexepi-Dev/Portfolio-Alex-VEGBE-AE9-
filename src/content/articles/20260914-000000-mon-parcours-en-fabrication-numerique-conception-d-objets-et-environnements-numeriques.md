@@ -7,7 +7,7 @@ description: Retour sur mon expérience de formation en fabrication numérique a
   m’a permis d’explorer le prototypage, l’électronique, les systèmes embarqués
   et la conception de solutions technologiques, tout en renforçant mon approche
   pratique de l’innovation.
-cover: /images/uploads/atelier-de-gravure-laser-en-action.png
+cover: /images/uploads/atelier-de-gravure-laser-en-action.webp
 category: Formation et innovation technologique
 tags:
   - Fabrication numérique
