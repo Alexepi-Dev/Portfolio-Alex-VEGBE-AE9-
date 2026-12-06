@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// base './' : le site fonctionne sur GitHub Pages quel que soit le nom du dépôt.
+// base '/' : requis par BrowserRouter pour charger les assets depuis n'importe quelle route Netlify.
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react()],
   test: {
     environment: 'jsdom',

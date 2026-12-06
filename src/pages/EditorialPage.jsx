@@ -4,7 +4,7 @@ import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 import { useSettings } from '../context/SettingsContext'
 import { findRelatedEntries, loadEditorialCollection } from '../services/editorialContent'
-import { setPageSeo } from '../services/seo'
+import { DEFAULT_OG_IMAGE, setPageSeo, SITE_URL } from '../services/seo'
 
 function formatDate(date, lang) {
   return new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', {
@@ -70,11 +70,11 @@ export default function EditorialPage({ type }) {
       : type === 'actualites' ? labels.newsDescription : labels.articlesDescription
 
     const seoTitle = `${pageTitle} | VEGBE Koffi Alex`
-    const canonicalUrl = `https://alexvegbeae9.netlify.app/#/${type}${slug ? `/${slug}` : ''}`
+    const canonicalUrl = `${SITE_URL}/${type}${slug ? `/${slug}` : ''}`
     const seoImage = entry?.cover?.startsWith('/')
-      ? `https://alexvegbeae9.netlify.app${entry.cover}`
-      : entry?.cover || 'https://alexvegbeae9.netlify.app/images/hero.webp'
-    setPageSeo({ title: seoTitle, description: pageDescription, url: canonicalUrl, image: seoImage, type: entry ? 'article' : 'website' })
+      ? `${SITE_URL}${entry.cover}`
+      : entry?.cover || DEFAULT_OG_IMAGE
+    setPageSeo({ title: seoTitle, description: pageDescription, url: canonicalUrl, image: seoImage, type: entry ? 'article' : 'website', lang })
 
     return () => {
       document.title = previousTitle
@@ -82,7 +82,7 @@ export default function EditorialPage({ type }) {
         descriptionMeta.content = previousDescription
       }
     }
-  }, [collectionLabel, entry, labels.articlesDescription, labels.newsDescription, loading, slug, type])
+  }, [collectionLabel, entry, labels.articlesDescription, labels.newsDescription, lang, loading, slug, type])
 
   if (loading) {
     return (

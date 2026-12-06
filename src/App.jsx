@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import Header from './components/Header'
 import SectionNavigation from './components/SectionNavigation'
@@ -7,7 +7,7 @@ import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import Home from './pages/Home'
 import { useSettings } from './context/SettingsContext'
-import { addGoogleVerification, setPageSeo, setPersonStructuredData } from './services/seo'
+import { addGoogleVerification, setPageSeo, setPersonStructuredData, SITE_URL } from './services/seo'
 
 const EditorialPage = lazy(() => import('./pages/EditorialPage'))
 const AnagramGame = lazy(() => import('./pages/AnagramGame'))
@@ -35,26 +35,60 @@ function PageLoading() {
 
 export default function App() {
   const location = useLocation()
-  const { lang } = useSettings()
+  const navigate = useNavigate()
+  const { lang, t } = useSettings()
+
+  useEffect(() => {
+    if (location.hash.startsWith('#/')) {
+      navigate(location.hash.slice(1), { replace: true })
+    }
+  }, [location.hash, navigate])
 
   useEffect(() => {
     setPersonStructuredData()
     addGoogleVerification(import.meta.env.VITE_GOOGLE_SITE_VERIFICATION)
-    if (location.pathname === '/') {
-      setPageSeo({
+
+    const staticSeo = {
+      '/': {
         title: lang === 'fr'
           ? 'VEGBE Koffi Alex — Concepteur technique & Développeur'
           : 'VEGBE Koffi Alex — Technical Designer & Developer',
         description: lang === 'fr'
           ? "Portfolio de VEGBE Koffi Alex, concepteur technique spécialisé en modélisation 3D, CNC, Arduino, droit du numérique et développement web."
           : "Portfolio of VEGBE Koffi Alex, technical designer specialising in 3D modelling, CNC, Arduino, digital law and web development.",
-      })
+        url: `${SITE_URL}/`,
+      },
+      '/lettres-mysteres': {
+        title: `${t.projects.items.lettres.title} | VEGBE Koffi Alex`,
+        description: t.projects.items.lettres.desc,
+        url: `${SITE_URL}/lettres-mysteres`,
+      },
+      '/calculateur-pret': {
+        title: `${t.projects.items.pret.title} | VEGBE Koffi Alex`,
+        description: t.projects.items.pret.desc,
+        url: `${SITE_URL}/calculateur-pret`,
+      },
+      '/defis/arduino': {
+        title: `${t.challenge.arduinoTitle} | VEGBE Koffi Alex`,
+        description: t.challenge.arduinoSubtitle,
+        url: `${SITE_URL}/defis/arduino`,
+      },
+      '/defis/creation-web': {
+        title: `${t.challenge.webTitle} | VEGBE Koffi Alex`,
+        description: t.challenge.webSubtitle,
+        url: `${SITE_URL}/defis/creation-web`,
+      },
     }
-  }, [lang, location.pathname])
+
+    const meta = staticSeo[location.pathname]
+    if (meta) {
+      setPageSeo({ ...meta, lang })
+    }
+  }, [lang, location.pathname, t])
 
   useEffect(() => {
-    if (!location.state?.scrollTo) window.scrollTo(0, 0)
-  }, [location.pathname, location.state])
+    if (!location.state?.scrollTo && !location.hash) window.scrollTo(0, 0)
+  }, [location.pathname, location.state, location.hash])
 
   return (
     <MotionConfig reducedMotion="user">

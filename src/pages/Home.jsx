@@ -14,14 +14,15 @@ import { scrollToSection } from '../utils'
 const EditorialSection = lazy(() => import('../components/EditorialSection'))
 
 export default function Home() {
-  const { state } = useLocation()
+  const { state, hash } = useLocation()
   const { t } = useSettings()
 
   useEffect(() => {
-    if (!state?.scrollTo) return undefined
-    const timer = setTimeout(() => scrollToSection(state.scrollTo), 350)
+    const target = state?.scrollTo || (hash && !hash.startsWith('#/') ? hash.slice(1) : '')
+    if (!target) return undefined
+    const timer = setTimeout(() => scrollToSection(target), 350)
     return () => clearTimeout(timer)
-  }, [state])
+  }, [state, hash])
 
   return (
     <main>

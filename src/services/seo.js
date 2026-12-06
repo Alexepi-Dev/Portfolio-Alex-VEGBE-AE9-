@@ -1,4 +1,5 @@
-const SITE_URL = 'https://alexvegbeae9.netlify.app'
+export const SITE_URL = 'https://alexvegbeae9.netlify.app'
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-cover.jpg`
 
 function setMeta(selector, attribute, value) {
   let element = document.head.querySelector(selector)
@@ -11,7 +12,28 @@ function setMeta(selector, attribute, value) {
   element.setAttribute(attribute, value)
 }
 
-export function setPageSeo({ title, description, url = SITE_URL, type = 'website', image = `${SITE_URL}/images/hero.webp` }) {
+function setHreflangLink(hreflang, href) {
+  let link = document.head.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`)
+  if (!link) {
+    link = document.createElement('link')
+    link.rel = 'alternate'
+    link.hreflang = hreflang
+    document.head.appendChild(link)
+  }
+  link.href = href
+}
+
+export function setPageSeo({
+  title,
+  description,
+  url = `${SITE_URL}/`,
+  type = 'website',
+  image = DEFAULT_OG_IMAGE,
+  lang = 'fr',
+}) {
+  const ogLocale = lang === 'en' ? 'en_GB' : 'fr_FR'
+  const ogAlternate = lang === 'en' ? 'fr_FR' : 'en_GB'
+
   document.title = title
   setMeta('meta[name="description"]', 'content', description)
 
@@ -23,11 +45,17 @@ export function setPageSeo({ title, description, url = SITE_URL, type = 'website
   }
   canonical.href = url
 
+  setHreflangLink('fr', url)
+  setHreflangLink('en', url)
+  setHreflangLink('x-default', url)
+
   setMeta('meta[property="og:title"]', 'content', title)
   setMeta('meta[property="og:description"]', 'content', description)
   setMeta('meta[property="og:type"]', 'content', type)
   setMeta('meta[property="og:url"]', 'content', url)
   setMeta('meta[property="og:image"]', 'content', image)
+  setMeta('meta[property="og:locale"]', 'content', ogLocale)
+  setMeta('meta[property="og:locale:alternate"]', 'content', ogAlternate)
   setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image')
   setMeta('meta[name="twitter:title"]', 'content', title)
   setMeta('meta[name="twitter:description"]', 'content', description)
