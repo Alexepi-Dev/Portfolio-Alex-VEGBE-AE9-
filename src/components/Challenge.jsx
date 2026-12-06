@@ -123,7 +123,7 @@ export default function Challenge({ challengeId }) {
   const ss = String(elapsed % 60).padStart(2, '0')
 
   return (
-    <section className="container challenge-page">
+    <main id="main-content" tabIndex={-1} className="container challenge-page">
       <Reveal className="challenge" delay={0.1}>
         <h3 className="challenge-title">{c[challenge.titleKey]}</h3>
         <p className="challenge-description">{c[challenge.subtitleKey]}</p>
@@ -224,6 +224,6 @@ export default function Challenge({ challengeId }) {
         )}
       </Reveal>
       <Link to="/" state={{ scrollTo: 'defi' }} className="btn-back">{c.backToChallenges}</Link>
-    </section>
+    </main>
   )
 }

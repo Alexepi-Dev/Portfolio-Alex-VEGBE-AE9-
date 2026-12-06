@@ -23,7 +23,7 @@ export default function Home() {
   }, [state, hash])
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Hero />
       <Marquee />
       <About />

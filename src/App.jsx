@@ -27,7 +27,7 @@ function Page({ children }) {
 function PageLoading() {
   const { t } = useSettings()
   return (
-    <main className="editorial-page container" role="status" aria-live="polite">
+    <main id="main-content" tabIndex={-1} className="editorial-page container" role="status" aria-live="polite">
       <p className="editorial-empty">{t.ui.loading}</p>
     </main>
   )
@@ -92,6 +92,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <a className="skip-link" href="#main-content">{t.ui.skipToContent}</a>
       <Header />
       <SectionNavigation />
       <AnimatePresence mode="wait">

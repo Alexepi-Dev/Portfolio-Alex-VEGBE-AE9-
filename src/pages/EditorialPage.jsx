@@ -86,7 +86,7 @@ export default function EditorialPage({ type }) {
 
   if (loading) {
     return (
-      <main className="editorial-page container" role="status" aria-live="polite">
+      <main id="main-content" tabIndex={-1} className="editorial-page container" role="status" aria-live="polite">
         <p className="editorial-empty">{labels.loading}</p>
       </main>
     )
@@ -94,7 +94,7 @@ export default function EditorialPage({ type }) {
 
   if (slug && !entry) {
     return (
-      <main className="editorial-page container">
+      <main id="main-content" tabIndex={-1} className="editorial-page container">
         <h1>{labels.notFound}</h1>
         <Link className="editorial-back" to={`/${type}`}>{labels.backToList}</Link>
       </main>
@@ -103,7 +103,7 @@ export default function EditorialPage({ type }) {
 
   if (!slug) {
     return (
-      <main className="editorial-page container">
+      <main id="main-content" tabIndex={-1} className="editorial-page container">
         <header className="editorial-page-header">
           <h1>{collectionLabel}</h1>
           <p className="section-lead">
@@ -134,7 +134,7 @@ export default function EditorialPage({ type }) {
   const relatedEntries = findRelatedEntries(entries, entry)
 
   return (
-    <main className="editorial-page editorial-detail container">
+    <main id="main-content" tabIndex={-1} className="editorial-page editorial-detail container">
       <Link className="editorial-back" to={`/${type}`}>{labels.backToList}</Link>
       <article>
         <header className="editorial-detail-header">

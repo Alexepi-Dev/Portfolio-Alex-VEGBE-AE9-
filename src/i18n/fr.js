@@ -1,8 +1,10 @@
 const fr = {
   meta: { lang: 'fr', locale: 'fr-FR' },
-  ui: { langLabel: 'Changer de langue', themeToDark: 'Passer en mode sombre', themeToLight: 'Passer en mode clair', backToTop: 'Retour en haut', backToProjects: 'Retour aux projets', loading: 'Chargement de la page…' },
+  ui: { langLabel: 'Changer de langue', themeToDark: 'Passer en mode sombre', themeToLight: 'Passer en mode clair', backToTop: 'Retour en haut', backToProjects: 'Retour aux projets', loading: 'Chargement de la page…', skipToContent: 'Aller au contenu principal' },
   labels: { about: '/ À PROPOS', projects: '/ PROJETS CHOISIS', services: '/ SERVICES', skills: '/ COMPÉTENCES', badges: '/ BADGES' },
   marqueeLabel: 'Outils et savoir-faire',
+  marqueePause: 'Mettre le défilement en pause',
+  marqueePlay: 'Reprendre le défilement',
   marquee: ['Modélisation 3D', 'CAO', 'Impression 3D', 'Découpe laser', 'CNC', 'Arduino', 'C++', 'React', 'JavaScript', 'HTML5 / CSS3', 'Graphisme', 'UI / UX', 'Droit des entreprises & startups', 'Droit du numérique', 'Propriété intellectuelle', 'Legal Design'],
   stats: { physical: 'Objets conçus', web: 'Applications web', badges: 'Badges Cisco' },
   nav: { label: 'Navigation des sections', home: 'Accueil', about: 'À propos', services: 'Services', projects: 'Projets', skills: 'Compétences', challenge: 'Défi', contact: 'Contact' },
