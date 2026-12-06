@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSettings } from '../context/SettingsContext'
+import { calculateLoan, validateLoanInputs } from '../services/loan'
 import AppShell from '../components/AppShell'
 
 export default function LoanCalculator() {
@@ -15,23 +16,17 @@ export default function LoanCalculator() {
 
   const onSubmit = (e) => {
     e.preventDefault()
-    const capital = parseFloat(form.capital)
-    const rate = parseFloat(form.rate)
-    const years = parseFloat(form.years)
-
-    const next = {}
-    if (!Number.isFinite(capital) || capital <= 0) next.capital = l.errCapital
-    if (!Number.isFinite(rate) || rate < 0) next.rate = l.errRate
-    if (!Number.isFinite(years) || years <= 0) next.years = l.errYears
-    setErrors(next)
-    if (Object.keys(next).length) { setResult(null); return }
-
-    // M = P · r(1+r)^n / ((1+r)^n − 1) ; r = taux mensuel, n = nombre de mois
-    const r = rate / 100 / 12
-    const n = Math.round(years * 12)
-    const monthly = r === 0 ? capital / n : (capital * r * (1 + r) ** n) / ((1 + r) ** n - 1)
-    const total = monthly * n
-    setResult({ monthly, total, interest: total - capital })
+    const validation = validateLoanInputs(form)
+    if (!validation.valid) {
+      const next = Object.fromEntries(
+        Object.entries(validation.errors).map(([field, msgKey]) => [field, l[msgKey]]),
+      )
+      setErrors(next)
+      setResult(null)
+      return
+    }
+    setErrors({})
+    setResult(calculateLoan(validation.values))
   }
 
   const field = (name, label, placeholder, step) => (

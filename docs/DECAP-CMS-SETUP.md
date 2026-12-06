@@ -30,14 +30,16 @@ Les modifications actuelles sont conservées sur `feature/decap-cms`. Elles doiv
 
 ## Contenus, slugs et images
 
-Le CMS crée un fichier Markdown par entrée avec un nom ASCII composé de l’horodatage de création à la seconde et du titre normalisé. L’horodatage prévient les collisions entre titres identiques créés à des moments différents; si deux créations identiques se produisent dans la même seconde, choisissez un titre distinct. Le nom de fichier sert d’identifiant de route (`#/actualites/<slug>` ou `#/articles/<slug>`); conservez le nom du fichier lors des modifications pour préserver l’URL.
+Le CMS crée un fichier Markdown par entrée avec un nom ASCII composé de l’horodatage de création à la seconde et du titre normalisé. L’horodatage prévient les collisions entre titres identiques créés à des moments différents; si deux créations identiques se produisent dans la même seconde, choisissez un titre distinct. Le nom de fichier sert d’identifiant de route (`/actualites/<slug>` ou `/articles/<slug>`); conservez le nom du fichier lors des modifications pour préserver l’URL.
 
 Les images sont stockées dans `public/images/uploads/` et leurs chemins publics sont enregistrés sous `/images/uploads/...`. Les modifications de contenu et d’images sont versionnées avec GitHub et déployées ensemble.
 
 ## Routes publiques
 
-- `#/actualites` et `#/actualites/<slug>`
-- `#/articles` et `#/articles/<slug>`
+- `/actualites` et `/actualites/<slug>`
+- `/articles` et `/articles/<slug>`
+
+Les anciens liens avec `#/` (`#/actualites/...`, `#/articles/...`) restent pris en charge et redirigés automatiquement vers les routes `BrowserRouter`. Les redirections SPA sont configurées dans `netlify.toml`.
 
 Les fichiers mal formés ou dépourvus de titre, résumé ou date valide sont ignorés avec une erreur explicite dans la console du navigateur. Un dossier sans contenu affiche un état vide localisé. Les pages d’articles définissent le titre du document et sa description.
 
