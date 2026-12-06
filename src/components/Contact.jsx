@@ -9,6 +9,7 @@ const empty = { nom: '', email: '', message: '' }
 export default function Contact() {
   const { t } = useSettings()
   const [values, setValues] = useState(empty)
+  const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
   const [toast, setToast] = useState(false)
@@ -23,6 +24,12 @@ export default function Contact() {
 
   const onSubmit = async (e) => {
     e.preventDefault()
+    if (honeypot.trim() !== '') {
+      setValues(empty)
+      setHoneypot('')
+      setStatus('idle')
+      return
+    }
     setStatus('sending'); setError('')
     try {
       const res = await fetch(FORMSPREE_URL, {
@@ -47,6 +54,16 @@ export default function Contact() {
           <p>{t.contact.subtitle}</p>
         </Reveal>
         <Reveal as="form" onSubmit={onSubmit} delay={0.1}>
+          <input
+            type="text"
+            name="website"
+            className="hp-field"
+            aria-hidden="true"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
           <div className="form-group-row">
             <input type="text" name="nom" placeholder={t.contact.name} aria-label={t.contact.name} autoComplete="name" required value={values.nom} onChange={onChange} />
             <input type="email" name="email" placeholder={t.contact.email} aria-label={t.contact.email} autoComplete="email" required value={values.email} onChange={onChange} />

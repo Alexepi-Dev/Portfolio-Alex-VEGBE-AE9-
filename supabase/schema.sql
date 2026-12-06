@@ -34,7 +34,8 @@ create policy "Anyone can submit game scores"
   to anon, authenticated
   with check (
     char_length(btrim(player_name)) between 1 and 24
-    and score >= 0
+    -- Plafond déduit du jeu (~214 mots = 1330 pts par passage complet, marge jusqu'à 2000)
+    and score between 0 and 2000
     and language in ('fr', 'en')
   );
 

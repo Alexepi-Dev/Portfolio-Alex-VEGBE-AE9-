@@ -37,10 +37,27 @@ export async function fetchLeaderboard(language) {
   return data
 }
 
+export const MAX_GAME_SCORE = 2000
+
+export function isValidGameScore(score) {
+  return Number.isInteger(score) && score >= 0 && score <= MAX_GAME_SCORE
+}
+
 export async function saveLeaderboardScore({ name, score, language }) {
+  const trimmedName = typeof name === 'string' ? name.trim() : ''
+  if (!trimmedName || trimmedName.length > 24) {
+    throw new Error('Invalid player name.')
+  }
+  if (!isValidGameScore(score)) {
+    throw new Error('Invalid game score.')
+  }
+  if (language !== 'fr' && language !== 'en') {
+    throw new Error('Invalid game language.')
+  }
+
   const { error } = await getClient()
     .from('game_scores')
-    .insert({ player_name: name.trim(), score, language })
+    .insert({ player_name: trimmedName, score, language })
 
   if (error) throw error
 }

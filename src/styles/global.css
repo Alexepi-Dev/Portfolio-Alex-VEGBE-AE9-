@@ -329,6 +329,11 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); }
 input:focus, textarea:focus { border-color: var(--sec, var(--secondary)); outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--sec, var(--secondary)) 22%, transparent); }
 textarea { resize: vertical; }
 .form-error { color: var(--danger); margin: -6px 0 16px; font-size: 0.9rem; }
+.hp-field {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  border: 0; opacity: 0; pointer-events: none; overflow: hidden;
+  clip: rect(0, 0, 0, 0); clip-path: inset(50%);
+}
 
 /* ================================
    FOOTER / BACK TO TOP / TOAST
