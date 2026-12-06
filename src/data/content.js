@@ -4,24 +4,25 @@
 export const AVAILABLE = true
 
 export const physicalProjects = [
-  { id: 'pendentif', image: 'images/pendentif.webp', width: 900, height: 983, tech: ['cad', 'cadDrafting'] },
-  { id: 'organiseur', image: 'images/organiseur.webp', width: 720, height: 1280, tech: ['cad', 'product'] },
-  { id: 'veilleuse', image: 'images/veilleuse.webp', width: 900, height: 675, tech: ['cnc', 'lamp', 'design'] },
-  { id: 'enseigneFortnite', image: 'images/enseigne-fortnite.jpg', width: 1151, height: 768, tech: ['cad', 'electronics', 'design'] },
-  { id: 'enseigneFreeWifi', image: 'images/enseigne-free-wifi.jpg', width: 1000, height: 750, tech: ['cad', 'electronics', 'design'] },
+  { id: 'pendentif', status: 'done', image: 'images/pendentif.webp', width: 900, height: 983, tech: ['cad', 'cadDrafting'] },
+  { id: 'organiseur', status: 'done', image: 'images/organiseur.webp', width: 720, height: 1280, tech: ['cad', 'product'] },
+  { id: 'veilleuse', status: 'done', image: 'images/veilleuse.webp', width: 900, height: 675, tech: ['cnc', 'lamp', 'design'] },
+  { id: 'enseigneFortnite', status: 'done', image: 'images/enseigne-fortnite.jpg', width: 1151, height: 768, tech: ['cad', 'electronics', 'design'] },
+  { id: 'enseigneFreeWifi', status: 'done', image: 'images/enseigne-free-wifi.jpg', width: 1000, height: 750, tech: ['cad', 'electronics', 'design'] },
 ]
 
 export const webProjects = [
-  { id: 'lettres', route: '/lettres-mysteres', image: 'images/lettres-mysteres-logo-v2.webp', width: 900, height: 900 },
-  { id: 'pret', route: '/calculateur-pret', image: 'images/calculateur-pret-logo.webp', width: 1024, height: 559 },
+  { id: 'lettres', status: 'done', route: '/lettres-mysteres', image: 'images/lettres-mysteres-logo-v2.webp', width: 900, height: 900 },
+  { id: 'pret', status: 'done', route: '/calculateur-pret', image: 'images/calculateur-pret-logo.webp', width: 1024, height: 559 },
 ]
 
 export const services = ['businessLaw', 'digitalLaw', 'legalDesign', 'cad', 'cnc', 'arduino', 'web']
 
+// Niveaux disponibles : 'mastered' | 'project' | 'practical'
 export const skillGroups = [
-  { key: 'engineering', items: [['cad', 90], ['cnc', 85], ['arduino', 80], ['electronics', 70]] },
-  { key: 'digital', items: [['graphics', 85], ['html', 90], ['js', 80], ['uiux', 80]] },
-  { key: 'legal', items: [['businessLaw', 80], ['digitalLaw', 95], ['legalDesign', 75]] },
+  { key: 'engineering', items: [['cad', 'mastered'], ['cnc', 'project'], ['arduino', 'project'], ['electronics', 'practical']] },
+  { key: 'digital', items: [['graphics', 'project'], ['html', 'mastered'], ['js', 'project'], ['uiux', 'project']] },
+  { key: 'legal', items: [['businessLaw', 'project'], ['digitalLaw', 'mastered'], ['legalDesign', 'practical']] },
 ]
 
 // Parcours (du plus récent au plus ancien). precision: 'day' | 'month'
@@ -38,6 +39,15 @@ export const journey = [
 ]
 
 export const FORMSPREE_URL = 'https://formspree.io/f/mjggldav'
+
+// Déposez votre CV à cet emplacement : public/documents/cv.pdf
+export const CV_PATH = 'documents/cv.pdf'
+
+// Renseignez votre e-mail et/ou lien WhatsApp (ex. 'https://wa.me/22890000000') pour les afficher dans Contact.
+export const directContact = {
+  email: '',
+  whatsapp: '',
+}
 
 export const socials = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/alex-koffi-vegbe-a69589306' },

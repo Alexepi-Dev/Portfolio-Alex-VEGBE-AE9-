@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { FaEnvelope, FaFileDownload, FaWhatsapp } from 'react-icons/fa'
 import { useSettings } from '../context/SettingsContext'
-import { FORMSPREE_URL } from '../data/content'
+import { CV_PATH, directContact, FORMSPREE_URL } from '../data/content'
+import { asset } from '../utils'
 import Reveal from './Reveal'
 
 const empty = { nom: '', email: '', message: '' }
@@ -74,6 +76,22 @@ export default function Contact() {
             {status === 'sending' ? t.contact.sending : t.contact.send}
           </button>
         </Reveal>
+
+        <div className="contact-extras">
+          <a href={asset(CV_PATH)} download="CV-Alex-VEGBE.pdf" className="btn btn-ghost">
+            <FaFileDownload aria-hidden="true" /> {t.contact.downloadCv}
+          </a>
+          {directContact.email && (
+            <a href={`mailto:${directContact.email}`} className="btn btn-ghost">
+              <FaEnvelope aria-hidden="true" /> {t.contact.directEmail}
+            </a>
+          )}
+          {directContact.whatsapp && (
+            <a href={directContact.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              <FaWhatsapp aria-hidden="true" /> {t.contact.directWhatsapp}
+            </a>
+          )}
+        </div>
       </div>
 
       <AnimatePresence>

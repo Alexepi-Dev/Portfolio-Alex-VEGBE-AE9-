@@ -37,7 +37,10 @@ const en = {
   about: {
     title: 'About me',
     imageAlt: 'Portrait of Alex VEGBE',
-    text: "A multidisciplinary designer and passionate maker, I work at the intersection of physical engineering, digital design and legal studies. I bring expertise in 3D modelling (CAD), computer-aided manufacturing (CNC), and prototyping intelligent embedded systems with Arduino and microcontrollers. I also express my creativity through brand design and the integration of modern web solutions (HTML/CSS/JavaScript). Trained as a lawyer and specialising in private law, I add an essential strategic dimension in intellectual property, regulatory compliance, and the legal framework surrounding technology and digital creations. This unique versatility enables me to approach complex projects from every angle: from aesthetic interface design and precision physical fabrication to legal protection.",
+    summary: "A multidisciplinary designer and passionate maker, I work at the intersection of physical engineering, digital design and legal studies. I bring expertise in 3D modelling (CAD), computer-aided manufacturing (CNC), and prototyping intelligent embedded systems with Arduino and microcontrollers.",
+    details: "I also express my creativity through brand design and the integration of modern web solutions (HTML/CSS/JavaScript). Trained as a lawyer and specialising in private law, I add an essential strategic dimension in intellectual property, regulatory compliance, and the legal framework surrounding technology and digital creations. This unique versatility enables me to approach complex projects from every angle: from aesthetic interface design and precision physical fabrication to legal protection.",
+    more: 'Read more',
+    less: 'Show less',
   },
   services: {
     title: 'What I can do for you',
@@ -70,6 +73,8 @@ const en = {
     filters: { all: 'All', physical: 'Physical design', web: 'Web apps' },
     process: 'Process',
     status: { done: 'Completed', wip: 'In progress' },
+    demo: 'Live demo',
+    github: 'Source code',
     items: {
       pendentif: {
         title: 'Interlaced Symbolic Pendant',
@@ -113,6 +118,11 @@ const en = {
     engineering: 'Engineering & CAD',
     digital: 'Design & Digital',
     legal: 'Legal expertise',
+    levels: {
+      mastered: 'Proficient',
+      project: 'Used in projects',
+      practical: 'Working knowledge',
+    },
     items: {
       cad: '3D modelling (CAD/CAM)', cnc: 'CNC machining & fabrication', arduino: 'Arduino / C++ prototyping', electronics: 'Basic electronics design',
       graphics: 'Graphics & vector design', html: 'Modern HTML5 / CSS3', js: 'JavaScript / React', uiux: 'Responsive UI / UX design',
@@ -167,6 +177,9 @@ const en = {
     success: 'Message sent successfully! ✅',
     errorGeneric: 'Something went wrong while sending. Please try again.',
     errorNetwork: 'Connection error. Please check your network.',
+    downloadCv: 'Download my CV (PDF)',
+    directEmail: 'Direct email',
+    directWhatsapp: 'WhatsApp',
   },
   footer: { rights: '© 2026 Alex K. VEGBE', signature: 'Coded with ♥ and lots of coffee' },
   apps: {

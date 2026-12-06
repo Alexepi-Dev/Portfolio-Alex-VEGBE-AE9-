@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { FaCube, FaDraftingCompass, FaDesktop, FaCogs, FaLightbulb, FaMicrochip, FaPalette, FaReact, FaCss3Alt, FaJs, FaArrowRight } from 'react-icons/fa'
+import {
+  FaCube, FaDraftingCompass, FaDesktop, FaCogs, FaLightbulb,
+  FaMicrochip, FaPalette, FaReact, FaCss3Alt, FaJs, FaArrowRight,
+  FaGithub, FaExternalLinkAlt,
+} from 'react-icons/fa'
 import { useSettings } from '../context/SettingsContext'
 import { asset } from '../utils'
 
@@ -18,6 +22,8 @@ export default function ProjectCard({ project, kind, index }) {
   const { t } = useSettings()
   const txt = t.projects.items[project.id]
   const physical = kind === 'physical'
+  const isWip = project.status === 'wip'
+  const hasActions = Boolean(project.route || project.demo || project.github)
 
   return (
     <motion.article
@@ -28,8 +34,8 @@ export default function ProjectCard({ project, kind, index }) {
       transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -10 }}
     >
-      <span className={`project-badge ${physical ? 'badge-realise' : 'badge-encours'}`}>
-        {physical ? t.projects.status.done : t.projects.status.wip}
+      <span className={`project-badge ${isWip ? 'badge-encours' : 'badge-realise'}`}>
+        {isWip ? t.projects.status.wip : t.projects.status.done}
       </span>
 
       {project.image && (
@@ -63,10 +69,24 @@ export default function ProjectCard({ project, kind, index }) {
             )}
         </div>
 
-        {!physical && (
-          <Link to={project.route} className="btn-link">
-            {txt.cta} <FaArrowRight aria-hidden="true" />
-          </Link>
+        {hasActions && (
+          <div className="project-actions">
+            {project.route && (
+              <Link to={project.route} className="btn-link">
+                {txt.cta} <FaArrowRight aria-hidden="true" />
+              </Link>
+            )}
+            {project.demo && (
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn-link">
+                {t.projects.demo} <FaExternalLinkAlt aria-hidden="true" />
+              </a>
+            )}
+            {project.github && (
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-link btn-ghost">
+                <FaGithub aria-hidden="true" /> {t.projects.github}
+              </a>
+            )}
+          </div>
         )}
       </div>
     </motion.article>

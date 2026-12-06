@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {
   FaBriefcase,
@@ -10,6 +11,7 @@ import {
   FaUser,
 } from 'react-icons/fa'
 import { useSettings } from '../context/SettingsContext'
+import { loadEditorialCollection } from '../services/editorialContent'
 import { scrollToSection } from '../utils'
 
 const sectionIcons = [
@@ -27,6 +29,15 @@ export default function SectionNavigation() {
   const { t } = useSettings()
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  const [hasNews, setHasNews] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    loadEditorialCollection('actualites').then((items) => {
+      if (active) setHasNews(items.length > 0)
+    })
+    return () => { active = false }
+  }, [])
 
   const goToSection = (event, id) => {
     event.preventDefault()
@@ -37,9 +48,13 @@ export default function SectionNavigation() {
     navigate('/', { state: { scrollTo: id } })
   }
 
+  const visibleIcons = hasNews
+    ? sectionIcons
+    : sectionIcons.filter(({ id }) => id !== 'actualites')
+
   return (
     <nav className="section-navigation" aria-label={t.nav.label}>
-      {sectionIcons.map(({ id, label, Icon }) => {
+      {visibleIcons.map(({ id, label, Icon }) => {
         const sectionLabel = label(t)
         return (
           <a

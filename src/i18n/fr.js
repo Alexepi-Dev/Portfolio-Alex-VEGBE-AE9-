@@ -37,7 +37,10 @@ const fr = {
   about: {
     title: 'À propos',
     imageAlt: 'Portrait de Alex VEGBE',
-    text: "Concepteur pluridisciplinaire et maker passionné, j'évolue à la frontière de l'ingénierie physique, du design numérique et des sciences juridiques. D'un côté, je maîtrise la modélisation 3D (CAO), les technologies de fabrication assistée par ordinateur (CNC) ainsi que le prototypage de systèmes embarqués intelligents avec Arduino et microcontrôleurs. De l'autre, j'exprime ma créativité à travers le graphisme de marque et l'intégration de solutions web modernes (HTML/CSS/JavaScript). Juriste de formation spécialisé en droit privé, j'apporte également une dimension stratégique indispensable en matière de propriété intellectuelle, de conformité réglementaire et de cadre juridique lié aux technologies et créations numériques. Cette polyvalence unique me permet d'aborder des projets complexes sous tous leurs angles : du design esthétique d'interfaces et de la réalisation physique de précision jusqu'à leur sécurisation juridique.",
+    summary: "Concepteur pluridisciplinaire et maker passionné, j'évolue à la frontière de l'ingénierie physique, du design numérique et des sciences juridiques. D'un côté, je maîtrise la modélisation 3D (CAO), la fabrication assistée par ordinateur (CNC) ainsi que le prototypage de systèmes embarqués intelligents avec Arduino et microcontrôleurs.",
+    details: "De l'autre, j'exprime ma créativité à travers le graphisme de marque et l'intégration de solutions web modernes (HTML/CSS/JavaScript). Juriste de formation spécialisé en droit privé, j'apporte également une dimension stratégique indispensable en matière de propriété intellectuelle, de conformité réglementaire et de cadre juridique lié aux technologies et créations numériques. Cette polyvalence unique me permet d'aborder des projets complexes sous tous leurs angles : du design esthétique d'interfaces et de la réalisation physique de précision jusqu'à leur sécurisation juridique.",
+    more: 'En savoir plus',
+    less: 'Réduire',
   },
   services: {
     title: 'Ce que je peux faire pour vous',
@@ -70,6 +73,8 @@ const fr = {
     filters: { all: 'Tous', physical: 'Conception physique', web: 'Applications web' },
     process: 'Procédé',
     status: { done: 'Réalisé', wip: 'En cours' },
+    demo: 'Démo en ligne',
+    github: 'Code source',
     items: {
       pendentif: {
         title: 'Pendentif Symbolique Entrelacé',
@@ -113,6 +118,11 @@ const fr = {
     engineering: 'Ingénierie & CAO',
     digital: 'Design & Numérique',
     legal: 'Compétences juridiques',
+    levels: {
+      mastered: 'Maîtrisé',
+      project: 'Utilisé en projet',
+      practical: 'Pratique régulière',
+    },
     items: {
       cad: 'Modélisation 3D (CAD/CAM)', cnc: 'Usinage & fabrication CNC', arduino: 'Prototypage Arduino / C++', electronics: 'Conception électronique basique',
       graphics: 'Graphisme & design vectoriel', html: 'HTML5 / CSS3 moderne', js: 'JavaScript / React', uiux: 'Design UI / UX responsive',
@@ -167,6 +177,9 @@ const fr = {
     success: 'Message envoyé avec succès ! ✅',
     errorGeneric: "Erreur lors de l'envoi. Veuillez réessayer.",
     errorNetwork: 'Erreur de connexion. Vérifiez votre réseau.',
+    downloadCv: 'Télécharger mon CV (PDF)',
+    directEmail: 'E-mail direct',
+    directWhatsapp: 'WhatsApp',
   },
   footer: { rights: '© 2026 Alex K. VEGBE', signature: 'Codé avec beaucoup de café' },
   apps: {

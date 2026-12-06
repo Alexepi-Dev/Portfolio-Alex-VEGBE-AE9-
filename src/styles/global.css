@@ -252,6 +252,13 @@ nav ul a { font-family: var(--font-heading); font-weight: 600; }
 }
 .circle-img img { height: 100%; object-fit: cover; object-position: top; }
 .about p { color: var(--text-light); }
+.about-details { margin-top: 14px; }
+.about-toggle {
+  margin-top: 14px; padding: 8px 18px; border-radius: 30px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--sec-text);
+  font-size: 0.88rem; font-weight: 600; transition: border-color 0.25s, background-color 0.25s;
+}
+.about-toggle:hover { border-color: var(--sec); background: color-mix(in srgb, var(--sec) 10%, var(--surface)); }
 
 /* ================================
    PROJETS
@@ -296,19 +303,30 @@ nav ul a { font-family: var(--font-heading); font-weight: 600; }
 .project-info h3 { margin: 4px 0 8px; font-size: 1.25rem; }
 .project-meta { font-size: 0.85rem; color: var(--text-light); margin-bottom: 12px; line-height: 1.6; }
 .project-icons { margin-top: auto; display: flex; gap: 14px; font-size: 28px; }
-.project-info:has(.btn-link) .project-icons { margin-top: 22px; }
-.project-info .btn-link { margin-top: auto; align-self: flex-start; padding: 12px 26px; }
+.project-info:has(.project-actions) .project-icons { margin-top: 22px; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.project-actions .btn-link { padding: 11px 22px; font-size: 0.92rem; }
 
 /* ================================
    COMPÉTENCES
 ================================ */
 .skills-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr)); gap: 35px; margin-top: 40px; }
 .skill-category { padding: 35px; border-radius: 20px; border-top: 4px solid var(--sec); }
-.skill-category h3 { color: var(--sec-text); }
-.skill-item { margin-top: 22px; }
-.skill-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 500; gap: 12px; }
-.progress-bar { background: var(--track); height: 10px; border-radius: 30px; overflow: hidden; }
-.progress { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 30px; }
+.skill-category h3 { color: var(--sec-text); margin-bottom: 18px; }
+.skill-list { display: grid; gap: 12px; }
+.skill-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--field);
+}
+.skill-name { font-weight: 500; color: var(--text); font-size: 0.95rem; }
+.skill-level {
+  flex: none; padding: 4px 11px; border-radius: 30px; font-size: 0.76rem; font-weight: 600;
+  color: var(--sec-text); background: color-mix(in srgb, var(--sec) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sec) 36%, transparent);
+}
+.skill-level[data-level='mastered'] {
+  color: var(--on-color); background: var(--blue-deep); border-color: var(--blue-deep);
+}
 
 /* ================================
    CONTACT
@@ -334,6 +352,7 @@ textarea { resize: vertical; }
   border: 0; opacity: 0; pointer-events: none; overflow: hidden;
   clip: rect(0, 0, 0, 0); clip-path: inset(50%);
 }
+.contact-extras { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
 
 /* ================================
    FOOTER / BACK TO TOP / TOAST
@@ -408,7 +427,7 @@ footer { background: var(--footer-bg); padding: 30px 0; color: var(--text-muted)
   .section-navigation {
     right: auto; bottom: 10px; left: 50%; transform: translateX(-50%);
     width: calc(100% - 20px); max-width: 520px; height: 52px;
-    padding: 6px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px;
+    padding: 6px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px;
     border-radius: 26px;
   }
   .section-navigation a { width: 100%; min-width: 0; height: 40px; max-width: none; padding: 0; }
