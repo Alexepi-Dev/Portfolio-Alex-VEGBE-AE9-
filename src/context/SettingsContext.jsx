@@ -1,5 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { dictionaries } from '../i18n'
+import { siteSettingsFallback } from '../data/content'
+import { isSupabaseConfigured, supabase } from '../services/supabase'
+import { mapSiteSettings } from '../services/siteSettings'
 
 const SettingsContext = createContext(null)
 
@@ -19,13 +22,37 @@ export function SettingsProvider({ children }) {
     return (navigator.language || 'fr').toLowerCase().startsWith('en') ? 'en' : 'fr'
   })
   const [theme, setTheme] = useState(getInitialTheme)
+  const [siteSettings, setSiteSettings] = useState(siteSettingsFallback)
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return undefined
+    let active = true
+    const applySettings = (data) => {
+      if (active && data) setSiteSettings(mapSiteSettings(data))
+    }
+    supabase.from('site_settings').select('availability, email, phone, whatsapp, location, cv_path, socials').eq('id', true).maybeSingle()
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) {
+          console.error('Unable to load public site settings; using local defaults.', error)
+          return
+        }
+        applySettings(data)
+      })
+    const onSettingsUpdated = (event) => applySettings(event.detail)
+    window.addEventListener('site-settings-updated', onSettingsUpdated)
+    return () => {
+      active = false
+      window.removeEventListener('site-settings-updated', onSettingsUpdated)
+    }
+  }, [])
 
   useEffect(() => { document.documentElement.lang = lang; write('lang', lang) }, [lang])
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0f19' : '#f8fafc')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#070d22' : '#fbf8f4')
   }, [theme])
 
   useEffect(() => {
@@ -50,7 +77,7 @@ export function SettingsProvider({ children }) {
     })
   }, [])
 
-  const value = useMemo(() => ({ lang, theme, t: dictionaries[lang], toggleLang, toggleTheme }), [lang, theme, toggleLang, toggleTheme])
+  const value = useMemo(() => ({ lang, theme, t: dictionaries[lang], toggleLang, toggleTheme, siteSettings }), [lang, theme, toggleLang, toggleTheme, siteSettings])
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>
 }
 

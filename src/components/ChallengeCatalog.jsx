@@ -13,6 +13,7 @@ export default function ChallengeCatalog() {
 
   return (
     <section id="defi" className="container">
+      <Reveal className="section-header"><span className="eyebrow">{t.labels.challenge}</span></Reveal>
       <Reveal as="h2" className="section-title">{c.title}</Reveal>
       <Reveal as="p" className="section-lead" delay={0.05}>{c.subtitle}</Reveal>
       <div className="challenge-card-grid">

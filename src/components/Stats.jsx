@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, useInView } from 'framer-motion'
 import { useSettings } from '../context/SettingsContext'
-import { journey, physicalProjects, webProjects } from '../data/content'
+import { siteStats } from '../data/content'
 
 function Counter({ to }) {
   const ref = useRef(null)
@@ -16,15 +16,17 @@ function Counter({ to }) {
 }
 
 // Chiffres réels, calculés à partir des données du site
-export default function Stats() {
+export default function Stats({ className = '' }) {
   const { t } = useSettings()
   const items = [
-    [physicalProjects.length, t.stats.physical],
-    [webProjects.length, t.stats.web],
-    [journey.filter((j) => j.issuer === 'cisco').length, t.stats.badges],
-  ]
+    [siteStats.experienceYears, t.stats.experience],
+    [siteStats.clients, t.stats.clients],
+  ].filter(([value]) => value !== null && value !== undefined && value !== '')
+
+  if (!items.length) return null
+
   return (
-    <dl className="stats-row">
+    <dl className={`stats-row ${className}`.trim()}>
       {items.map(([value, label]) => (
         <div key={label}>
           <dd><Counter to={value} /></dd>

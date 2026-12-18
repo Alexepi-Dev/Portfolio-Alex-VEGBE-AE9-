@@ -1,3 +1,5 @@
+import { isSupabaseConfigured, supabase } from './supabase'
+
 const contentFiles = {
   actualites: import.meta.glob('../content/actualites/*.md', {
     query: '?raw',
@@ -84,15 +86,16 @@ export async function parseEntry(path, source) {
   }
 }
 
-export function loadEditorialCollection(type) {
-  if (collectionCache.has(type)) {
-    return collectionCache.get(type)
+export function loadEditorialCollection(type, lang = 'fr') {
+  const cacheKey = `${type}:${lang}`
+  if (collectionCache.has(cacheKey)) {
+    return collectionCache.get(cacheKey)
   }
 
   const loaders = Object.entries(contentFiles[type] || {})
   if (!loaders.length) {
     const emptyPromise = Promise.resolve([])
-    collectionCache.set(type, emptyPromise)
+    collectionCache.set(cacheKey, emptyPromise)
     return emptyPromise
   }
 
@@ -101,10 +104,41 @@ export function loadEditorialCollection(type) {
       const source = await loadRaw()
       return parseEntry(path, source)
     }),
-  ).then((entries) => entries.filter(Boolean).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)))
+  ).then(async (legacyEntries) => {
+    const entriesBySlug = new Map(legacyEntries.filter(Boolean).map((entry) => [entry.slug, entry]))
 
-  collectionCache.set(type, promise)
+    if (isSupabaseConfigured) {
+      const { data, error } = await supabase
+        .from('editorial_entries')
+        .select('*')
+        .eq('type', type)
+        .eq('status', 'published')
+
+      if (error) throw error
+      for (const entry of data) {
+        if (entry.publish_at && Date.parse(entry.publish_at) > Date.now()) continue
+        entriesBySlug.set(entry.slug, {
+          ...entry,
+          title: (lang === 'en' && entry.title_en) || entry.title,
+          description: (lang === 'en' && entry.description_en) || entry.description,
+          body: (lang === 'en' && entry.body_en) || entry.body,
+        })
+      }
+    }
+
+    return [...entriesBySlug.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+  })
+
+  collectionCache.set(cacheKey, promise)
   return promise
+}
+
+export async function hasEditorialPublications(lang = 'fr') {
+  const [news, articles] = await Promise.all([
+    loadEditorialCollection('actualites', lang),
+    loadEditorialCollection('articles', lang),
+  ])
+  return news.length > 0 || articles.length > 0
 }
 
 export function findRelatedEntries(entries, currentEntry) {

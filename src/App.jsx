@@ -2,17 +2,37 @@ import { Suspense, lazy, useEffect } from 'react'
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import Header from './components/Header'
-import SectionNavigation from './components/SectionNavigation'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
+import ScrollProgress from './components/ScrollProgress'
+import Analytics from './components/Analytics'
+import VisitTracker from './components/VisitTracker'
 import Home from './pages/Home'
 import { useSettings } from './context/SettingsContext'
-import { addGoogleVerification, setPageSeo, setPersonStructuredData, SITE_URL } from './services/seo'
+import { addGoogleVerification, setPageSeo, setPersonStructuredData, setRobotsMeta, SITE_URL } from './services/seo'
 
 const EditorialPage = lazy(() => import('./pages/EditorialPage'))
 const AnagramGame = lazy(() => import('./pages/AnagramGame'))
 const LoanCalculator = lazy(() => import('./pages/LoanCalculator'))
 const Challenge = lazy(() => import('./components/Challenge'))
+const Administration = lazy(() => import('./pages/Administration'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
+const LegalPage = lazy(() => import('./pages/LegalPage'))
+const WhatsAppButton = lazy(() => import('./components/WhatsAppButton'))
+const AllProjects = lazy(() => import('./pages/AllProjects'))
+
+const staticRoutes = new Set([
+  '/', '/ae9', '/actualites', '/articles', '/lettres-mysteres',
+  '/calculateur-pret', '/defis/arduino', '/defis/creation-web',
+  '/mentions-legales', '/confidentialite', '/projets',
+])
+
+function isKnownRoute(pathname) {
+  return staticRoutes.has(pathname) ||
+    /^\/(actualites|articles)\/[^/]+$/.test(pathname) ||
+    /^\/projets\/[^/]+$/.test(pathname)
+}
 
 const pageVariants = {
   initial: { opacity: 0, y: 24 },
@@ -37,6 +57,7 @@ export default function App() {
   const location = useLocation()
   const navigate = useNavigate()
   const { lang, t } = useSettings()
+  const isAdministration = location.pathname === '/ae9'
 
   useEffect(() => {
     if (location.hash.startsWith('#/')) {
@@ -47,8 +68,23 @@ export default function App() {
   useEffect(() => {
     setPersonStructuredData()
     addGoogleVerification(import.meta.env.VITE_GOOGLE_SITE_VERIFICATION)
+    setRobotsMeta(location.pathname === '/ae9' || !isKnownRoute(location.pathname)
+      ? 'noindex,nofollow'
+      : null)
 
     const staticSeo = {
+      '/ae9': {
+        title: 'Administration | VEGBE Koffi Alex',
+        description: lang === 'fr'
+          ? 'Espace privé de gestion du portfolio VEGBE Koffi Alex.'
+          : 'Private management area for the VEGBE Koffi Alex portfolio.',
+        url: `${SITE_URL}/ae9`,
+      },
+      '/projets': {
+        title: `${t.projects.title} | VEGBE Koffi Alex`,
+        description: t.projects.pageDescription,
+        url: `${SITE_URL}/projets`,
+      },
       '/': {
         title: lang === 'fr'
           ? 'VEGBE Koffi Alex — Concepteur technique & Développeur'
@@ -92,11 +128,17 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <VisitTracker />
+      <ScrollProgress label={t.ui.scrollProgress} />
       <a className="skip-link" href="#main-content">{t.ui.skipToContent}</a>
-      <Header />
-      <SectionNavigation />
+      {!isAdministration && <Header />}
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
+          <Route path="/ae9" element={<Suspense fallback={<PageLoading />}><Administration /></Suspense>} />
+          <Route path="/projets" element={<Page><Suspense fallback={<PageLoading />}><AllProjects /></Suspense></Page>} />
+          <Route path="/projets/:id" element={<Page><Suspense fallback={<PageLoading />}><ProjectDetail /></Suspense></Page>} />
+          <Route path="/mentions-legales" element={<Page><Suspense fallback={<PageLoading />}><LegalPage type="notice" /></Suspense></Page>} />
+          <Route path="/confidentialite" element={<Page><Suspense fallback={<PageLoading />}><LegalPage type="privacy" /></Suspense></Page>} />
           <Route path="/" element={<Page><Home /></Page>} />
           <Route path="/actualites" element={<Page><Suspense fallback={<PageLoading />}><EditorialPage type="actualites" /></Suspense></Page>} />
           <Route path="/actualites/:slug" element={<Page><Suspense fallback={<PageLoading />}><EditorialPage type="actualites" /></Suspense></Page>} />
@@ -106,11 +148,13 @@ export default function App() {
           <Route path="/calculateur-pret" element={<Page><Suspense fallback={<PageLoading />}><LoanCalculator /></Suspense></Page>} />
           <Route path="/defis/arduino" element={<Page><Suspense fallback={<PageLoading />}><Challenge challengeId="arduino" /></Suspense></Page>} />
           <Route path="/defis/creation-web" element={<Page><Suspense fallback={<PageLoading />}><Challenge challengeId="web" /></Suspense></Page>} />
-          <Route path="*" element={<Page><Home /></Page>} />
+          <Route path="*" element={<Page><Suspense fallback={<PageLoading />}><NotFound /></Suspense></Page>} />
         </Routes>
       </AnimatePresence>
-      <Footer />
-      <BackToTop />
+      {!isAdministration && <Footer />}
+      {!isAdministration && <BackToTop />}
+      {!isAdministration && <Suspense fallback={null}><WhatsAppButton /></Suspense>}
+      {!isAdministration && <Analytics />}
     </MotionConfig>
   )
 }

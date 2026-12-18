@@ -12,7 +12,7 @@ import {
   FaUser,
 } from 'react-icons/fa'
 import { useSettings } from '../context/SettingsContext'
-import { loadEditorialCollection } from '../services/editorialContent'
+import { hasEditorialPublications } from '../services/editorialContent'
 import { scrollToSection } from '../utils'
 
 const sectionIcons = [
@@ -20,7 +20,7 @@ const sectionIcons = [
   { id: 'apropos', label: (t) => t.nav.about, Icon: FaUser },
   { id: 'services', label: (t) => t.nav.services, Icon: FaTools },
   { id: 'projets', label: (t) => t.nav.projects, Icon: FaBriefcase },
-  { id: 'actualites', label: (t) => t.editorial.news, Icon: FaNewspaper },
+  { id: 'publications', label: (t) => t.editorial.publications, Icon: FaNewspaper },
   { id: 'competences', label: (t) => t.nav.skills, Icon: FaLightbulb },
   { id: 'parcours', label: (t) => t.nav.journey, Icon: FaRoute },
   { id: 'defi', label: (t) => t.nav.challenge, Icon: FaPuzzlePiece },
@@ -28,18 +28,18 @@ const sectionIcons = [
 ]
 
 export default function SectionNavigation() {
-  const { t } = useSettings()
+  const { t, lang } = useSettings()
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const [hasNews, setHasNews] = useState(false)
+  const [hasPublications, setHasPublications] = useState(false)
 
   useEffect(() => {
     let active = true
-    loadEditorialCollection('actualites').then((items) => {
-      if (active) setHasNews(items.length > 0)
-    })
+    hasEditorialPublications(lang).then((available) => {
+      if (active) setHasPublications(available)
+    }).catch((error) => console.error('Unable to determine whether publications are available.', error))
     return () => { active = false }
-  }, [])
+  }, [lang])
 
   const goToSection = (event, id) => {
     event.preventDefault()
@@ -50,9 +50,9 @@ export default function SectionNavigation() {
     navigate('/', { state: { scrollTo: id } })
   }
 
-  const visibleIcons = hasNews
+  const visibleIcons = hasPublications
     ? sectionIcons
-    : sectionIcons.filter(({ id }) => id !== 'actualites')
+    : sectionIcons.filter(({ id }) => id !== 'publications')
 
   return (
     <nav className="section-navigation" aria-label={t.nav.label}>

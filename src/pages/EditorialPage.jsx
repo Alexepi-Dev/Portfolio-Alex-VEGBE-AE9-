@@ -40,17 +40,26 @@ export default function EditorialPage({ type }) {
   const labels = t.editorial
   const [entries, setEntries] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
 
   useEffect(() => {
     let active = true
     setLoading(true)
-    loadEditorialCollection(type).then((items) => {
-      if (!active) return
-      setEntries(items)
-      setLoading(false)
-    })
+    loadEditorialCollection(type, lang)
+      .then((items) => {
+        if (!active) return
+        setEntries(items)
+        setLoadError(false)
+        setLoading(false)
+      })
+      .catch((error) => {
+        console.error(`Unable to load the ${type} collection.`, error)
+        if (!active) return
+        setLoadError(true)
+        setLoading(false)
+      })
     return () => { active = false }
-  }, [type])
+  }, [lang, type])
 
   const entry = slug ? entries.find((item) => item.slug === slug) : null
   const collectionLabel = type === 'actualites' ? labels.news : labels.articles
@@ -88,6 +97,16 @@ export default function EditorialPage({ type }) {
     return (
       <main id="main-content" tabIndex={-1} className="editorial-page container" role="status" aria-live="polite">
         <p className="editorial-empty">{labels.loading}</p>
+      </main>
+    )
+  }
+
+  if (loadError) {
+    return (
+      <main id="main-content" tabIndex={-1} className="editorial-page container">
+        <p className="editorial-empty" role="alert">
+          {lang === 'fr' ? 'Impossible de charger ce contenu pour le moment.' : 'Unable to load this content right now.'}
+        </p>
       </main>
     )
   }

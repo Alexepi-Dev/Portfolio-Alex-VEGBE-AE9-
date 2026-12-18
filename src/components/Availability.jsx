@@ -1,13 +1,13 @@
 import { useSettings } from '../context/SettingsContext'
-import { AVAILABLE } from '../data/content'
 
 // Pastille de disponibilité (point animé)
 export default function Availability() {
-  const { t } = useSettings()
+  const { t, siteSettings } = useSettings()
+  const available = siteSettings.available
   return (
-    <span className={`availability ${AVAILABLE ? 'on' : 'off'}`} role="status">
+    <span className={`availability ${available ? 'on' : 'off'}`} role="status">
       <span className="dot" aria-hidden="true" />
-      {AVAILABLE ? t.availability.label : t.availability.off}
+      {available ? t.availability.label : t.availability.off}
     </span>
   )
 }

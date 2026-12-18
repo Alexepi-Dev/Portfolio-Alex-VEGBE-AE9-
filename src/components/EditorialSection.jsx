@@ -17,32 +17,44 @@ export default function EditorialSection() {
 
   useEffect(() => {
     let active = true
-    loadEditorialCollection('actualites').then((items) => {
-      if (active) setEntries(items.slice(0, 3))
-    })
+    Promise.all([
+      loadEditorialCollection('actualites', lang),
+      loadEditorialCollection('articles', lang),
+    ])
+      .then(([news, articles]) => {
+        const publications = [
+          ...news.map((entry) => ({ ...entry, type: 'actualites' })),
+          ...articles.map((entry) => ({ ...entry, type: 'articles' })),
+        ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+        if (active) setEntries(publications.slice(0, 3))
+      })
+      .catch((error) => console.error('Unable to load the publications section.', error))
     return () => { active = false }
-  }, [])
+  }, [lang])
 
   if (!entries.length) {
     return null
   }
 
   return (
-    <section id="actualites" className="editorial-section container">
-      <SectionHeader title={t.editorial.news} />
+    <section id="publications" className="editorial-section container">
+      <SectionHeader title={t.editorial.publications} />
       <div className="editorial-grid">
         {entries.map((entry) => (
           <article className="editorial-card" key={entry.slug}>
             {entry.cover && (
-              <Link to={`/actualites/${entry.slug}`} className="editorial-card-image">
+              <Link to={`/${entry.type}/${entry.slug}`} className="editorial-card-image">
                 <img src={entry.cover} alt="" width="1400" height="788" loading="lazy" />
               </Link>
             )}
             <div className="editorial-card-content">
+              <span className="editorial-category">
+                {entry.type === 'actualites' ? t.editorial.news : t.editorial.articles}
+              </span>
               <time dateTime={entry.date}>{formatDate(entry.date, lang)}</time>
-              <h3><Link to={`/actualites/${entry.slug}`}>{entry.title}</Link></h3>
+              <h3><Link to={`/${entry.type}/${entry.slug}`}>{entry.title}</Link></h3>
               <p>{entry.description}</p>
-              <Link className="editorial-read-more" to={`/actualites/${entry.slug}`}>
+              <Link className="editorial-read-more" to={`/${entry.type}/${entry.slug}`}>
                 {t.editorial.readMore}
               </Link>
             </div>

@@ -1,0 +1,5 @@
+[functions.submit-contact-message]
+verify_jwt = false
+
+[functions.admin-sign-in]
+verify_jwt = false

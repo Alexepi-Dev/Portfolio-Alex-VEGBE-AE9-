@@ -1,3 +1,5 @@
+import { certifications } from '../data/certifications'
+
 export const SITE_URL = 'https://alexvegbeae9.netlify.app'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-cover.jpg`
 
@@ -84,10 +86,31 @@ export function setPersonStructuredData() {
       'https://web.facebook.com/alex.epiphane.vegbe/',
     ],
     knowsAbout: ['Modélisation 3D', 'CNC', 'Arduino', 'React', 'Design graphique', 'Propriété intellectuelle'],
+    hasCredential: certifications.map((credential) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: credential.title,
+      description: credential.description,
+      credentialCategory: 'Certificate',
+      dateCreated: credential.date,
+      recognizedBy: {
+        '@type': 'Organization',
+        name: credential.issuer,
+      },
+      url: `${SITE_URL}/${credential.pdf}`,
+    })),
   })
 }
 
 export function addGoogleVerification(token) {
   if (!token?.trim()) return
   setMeta('meta[name="google-site-verification"]', 'content', token.trim())
+}
+
+export function setRobotsMeta(content) {
+  const selector = 'meta[name="robots"]'
+  if (!content) {
+    document.head.querySelector(selector)?.remove()
+    return
+  }
+  setMeta(selector, 'content', content)
 }

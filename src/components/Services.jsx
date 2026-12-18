@@ -18,7 +18,7 @@ export default function Services() {
   const { t } = useSettings()
   return (
     <section id="services" className="container">
-      <SectionHeader title={t.services.title} />
+      <SectionHeader label={t.labels.services} title={t.services.title} />
       <div className="services-grid">
         {services.map((key, i) => {
           const Icon = icons[key]
@@ -31,9 +31,8 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -8 }}
+              whileHover={{ y: -6 }}
             >
-              <span className="service-num" aria-hidden="true">0{i + 1}</span>
               <span className="service-icon"><Icon aria-hidden="true" /></span>
               <h3>{txt.title}</h3>
               <p>{txt.desc}</p>

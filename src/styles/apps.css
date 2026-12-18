@@ -11,7 +11,7 @@
 }
 .app-card {
   width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--border);
-  border-radius: 24px; padding: 32px 26px; box-shadow: var(--shadow); text-align: center;
+  border-radius: 16px; padding: 32px 26px; box-shadow: var(--shadow); text-align: center;
 }
 .app-card-wide { max-width: 860px; }
 .app-title {
@@ -21,7 +21,7 @@
 .app-hint { color: var(--text-light); font-size: 0.85rem; margin-bottom: 18px; }
 
 .btn-back {
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 40px;
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--surface); color: var(--text-light); font-weight: 500;
   transition: transform 0.3s, color 0.3s, border-color 0.3s;
 }
@@ -37,7 +37,7 @@
 .app-btn.full { width: 100%; margin-top: 10px; }
 .app-btn.pill { border-radius: 50px; padding: 10px 26px; text-transform: none; letter-spacing: 0; }
 .app-btn-primary { background: var(--primary); }
-.app-btn-success { background: var(--primary); box-shadow: 0 4px 0 var(--blue-deep); }
+.app-btn-success { background: var(--primary); box-shadow: 0 4px 0 var(--orange-deep); }
 .app-btn-muted { background: var(--surface-light); color: var(--text); box-shadow: 0 4px 0 color-mix(in srgb, var(--surface-light) 70%, var(--background)); }
 .app-btn.pill.app-btn-muted { box-shadow: none; }
 
@@ -60,7 +60,7 @@
 .stat-label { display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; }
 .stat-value { font-size: 1.3rem; font-weight: 800; display: block; transition: color 0.3s; }
 .stat-value.danger { color: var(--danger); }
-.stat-value.success { color: var(--secondary); }
+.stat-value.success { color: var(--success); }
 .time-bonus { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); color: var(--secondary); font-weight: 700; pointer-events: none; }
 .tiles { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; min-height: 56px; }
 .letter-tile {
@@ -70,7 +70,7 @@
 .game-input { text-align: center; text-transform: uppercase; font-size: 1.3rem; letter-spacing: 3px; }
 .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .game-message { margin-top: 18px; font-weight: 700; min-height: 26px; font-size: 1.05rem; }
-.game-message.success { color: var(--secondary); }
+.game-message.success { color: var(--success); }
 .game-message.danger { color: var(--danger); }
 .game-message.warn { color: var(--text-light); }
 .game-message.accent { color: var(--secondary); }
@@ -78,7 +78,7 @@
 .leaderboard h2 { margin-bottom: 12px; font-size: 1rem; text-align: center; }
 .leaderboard-note, .leaderboard-error, .leaderboard-success { color: var(--text-light); font-size: 0.85rem; text-align: center; }
 .leaderboard-error { color: var(--danger); }
-.leaderboard-success { color: var(--secondary); margin: 12px 0; }
+.leaderboard-success { color: var(--success); margin: 12px 0; }
 .leaderboard-submit { margin: 16px 0; text-align: left; }
 .leaderboard-submit label { display: block; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600; }
 .leaderboard-submit .app-btn { padding: 10px 12px; font-size: 0.82rem; }
