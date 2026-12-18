@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Dn_YclF2.js";import{t}from"./Reveal-BcXlBQs3.js";var n=e();function r({label:e,title:r,left:i=!1}){return(0,n.jsxs)(t,{className:`section-header ${i?`left`:``}`,children:[e&&(0,n.jsx)(`span`,{className:`eyebrow`,children:e}),(0,n.jsx)(`h2`,{className:`section-title ${i?`left`:``}`,children:r})]})}export{r as t};

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title">
+  <title id="title">Visuel de projet temporaire</title>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0d1633"/>
+      <stop offset="1" stop-color="#1a2650"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#background)"/>
+  <circle cx="600" cy="315" r="118" fill="none" stroke="#ff9a3c" stroke-width="8"/>
+  <path d="M600 220v190m-95-95h190m-162-67 134 134m0-134L533 352" fill="none" stroke="#ffb020" stroke-linecap="round" stroke-width="10"/>
+  <text x="600" y="520" fill="#f6f8ff" font-family="system-ui,sans-serif" font-size="32" text-anchor="middle">Visuel à venir</text>
+</svg>

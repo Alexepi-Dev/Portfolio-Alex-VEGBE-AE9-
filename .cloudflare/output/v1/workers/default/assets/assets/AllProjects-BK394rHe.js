@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Dn_YclF2.js";import{o as t}from"./index-BDZilPWA.js";var n=e();function r(){return(0,n.jsx)(`main`,{id:`main-content`,tabIndex:-1,children:(0,n.jsx)(t,{standalone:!0})})}export{r as default};
