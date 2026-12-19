@@ -1,6 +1,6 @@
 import { certifications } from '../data/certifications'
 
-export const SITE_URL = 'https://alexvegbeae9.netlify.app'
+export const SITE_URL = import.meta.env.VITE_SITE_URL?.trim().replace(/\/+$/, '') || 'https://portfolio-alex-koffi-vegbe.vercel.app'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-cover.jpg`
 
 function setMeta(selector, attribute, value) {

@@ -6,7 +6,7 @@ import { physicalProjects, webProjects } from '../src/data/content.js'
 
 const ROOT = process.cwd()
 const PUBLIC_DIR = path.join(ROOT, 'public')
-const DEFAULT_SITE_URL = 'https://alexvegbeae9.netlify.app'
+const DEFAULT_SITE_URL = 'https://alexvegbe.vercel.app'
 const STATIC_PATHS = [
   '/',
   '/projets',

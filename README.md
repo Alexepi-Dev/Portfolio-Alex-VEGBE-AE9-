@@ -57,16 +57,15 @@ L’espace d’administration permet de gérer les publications bilingues, proje
 
 ## Référencement Google
 
-La page expose des métadonnées Open Graph (incluant `og:locale` dynamique et `public/images/og-cover.jpg` 1200×630), Twitter, des balises `hreflang`, une URL canonique par route (`BrowserRouter`), un fichier `robots.txt`, un sitemap XML et des données structurées `Person`.
+La page expose des métadonnées Open Graph (incluant `og:locale` dynamique et `public/images/og-cover.jpg` 1200×630), Twitter, des balises `hreflang`, une URL canonique par route (`BrowserRouter`), un fichier `robots.txt`, un sitemap XML et des données structurées `Person`. L’URL canonique est définie par `VITE_SITE_URL` dans l’environnement de build.
 
 Pour vérifier le site dans Google Search Console :
 
-1. Ajoutez la propriété `https://alexvegbeae9.netlify.app/`.
-2. Choisissez la méthode de vérification par balise HTML.
-3. Copiez uniquement la valeur du paramètre `content`.
-4. Placez cette valeur dans `VITE_GOOGLE_SITE_VERIFICATION` du fichier `.env.local`.
-5. Reconstruisez et déployez le site, puis validez la propriété dans Search Console.
-6. Soumettez l’adresse `https://alexvegbeae9.netlify.app/sitemap.xml` dans le menu **Sitemaps**.
+1. Ajoutez la propriété de préfixe d’URL `https://alexvegbe.vercel.app/`.
+2. Choisissez la méthode de vérification par fichier HTML et placez le fichier fourni par Google à la racine de `public/`, sans modifier son nom ni son contenu.
+3. Configurez `VITE_SITE_URL=https://alexvegbe.vercel.app` dans les environnements de production et de prévisualisation Vercel.
+4. Déployez le site et vérifiez que `https://alexvegbe.vercel.app/google0f1f18ed7552a10d.html` affiche le texte de vérification.
+5. Validez la propriété dans Search Console, puis soumettez `https://alexvegbe.vercel.app/sitemap.xml` dans **Sitemaps**.
 
 ## Modifier le contenu
 | Je veux changer…                                                    | Fichier |
@@ -92,4 +91,4 @@ Pour vérifier le site dans Google Search Console :
 - Le fichier [`vercel.json`](./vercel.json) fournit le repli SPA nécessaire à `BrowserRouter` et les en-têtes de sécurité.
 - Configurez les variables Supabase et `VITE_SITE_URL` dans les paramètres du projet Vercel.
 
-L’URL canonique actuelle est encore `https://alexvegbeae9.netlify.app`. Mettez-la à jour dans la configuration SEO après avoir choisi l’URL publique définitive sur Vercel.
+En production, `VITE_SITE_URL` doit être `https://alexvegbe.vercel.app`. Mettez-la à jour si vous connectez un autre domaine personnalisé.

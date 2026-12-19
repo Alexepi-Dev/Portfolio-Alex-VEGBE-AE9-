@@ -3,4 +3,4 @@ Allow: /
 Disallow: /administration
 Disallow: /ae9
 
-Sitemap: https://alexvegbeae9.netlify.app/sitemap.xml
+Sitemap: https://alexvegbe.vercel.app/sitemap.xml

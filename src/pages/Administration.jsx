@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  FaArrowLeft,
   FaBars,
   FaChartBar,
   FaCog,
@@ -11,6 +12,7 @@ import {
   FaRegEnvelope,
   FaRegFileAlt,
   FaSignOutAlt,
+  FaShieldAlt,
   FaTh,
   FaTimes,
 } from 'react-icons/fa'
@@ -43,15 +45,6 @@ const EMPTY_ENTRY = {
 const copy = {
   title: 'Administration',
   subtitle: 'Gérez les articles, actualités et médias de votre portfolio.',
-  signIn: 'Connexion administrateur',
-  signInHint: 'Connectez-vous avec un compte Supabase autorisé.',
-  email: 'Adresse e-mail',
-  password: 'Mot de passe',
-  newPassword: 'Nouveau mot de passe',
-  forgotPassword: 'Mot de passe oublié ?',
-  resetSent: 'Si cette adresse possède un compte administrateur, un lien de réinitialisation vient de lui être envoyé.',
-  passwordUpdated: 'Mot de passe mis à jour.',
-  connect: 'Se connecter',
   signOut: 'Déconnexion',
   overview: 'Vue d’ensemble',
   entries: 'Publications',
@@ -123,7 +116,8 @@ function toLocalDateTime(value) {
 }
 
 function AdminSignIn({ onSignedIn, recovery = false, onPasswordUpdated }) {
-  const { t } = useSettings()
+  const { t, lang, toggleLang } = useSettings()
+  const login = t.adminLogin
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -141,7 +135,7 @@ function AdminSignIn({ onSignedIn, recovery = false, onPasswordUpdated }) {
         setError(updateError.message)
         return
       }
-      setNotice(copy.passwordUpdated)
+      setNotice(login.passwordUpdated)
       onPasswordUpdated()
     } else {
       const result = await signInAdmin(email, password)
@@ -175,23 +169,80 @@ function AdminSignIn({ onSignedIn, recovery = false, onPasswordUpdated }) {
       setError(resetError.message)
       return
     }
-    setNotice(copy.resetSent)
+    setNotice(login.resetSent)
   }
 
   return (
     <main className="admin-login">
-      <form className="admin-login-card" onSubmit={submit}>
-        <Link className="admin-back-link" to="/">← Portfolio</Link>
-        <span className="admin-eyebrow">ESPACE PRIVÉ</span>
-        <h1>{recovery ? copy.newPassword : copy.signIn}</h1>
-        <p>{copy.signInHint}</p>
-        {!recovery && <label>{copy.email}<input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>}
-        <label>{recovery ? copy.newPassword : copy.password}<input type="password" minLength={recovery ? 10 : undefined} autoComplete={recovery ? 'new-password' : 'current-password'} required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
-        {error && <p className="admin-error" role="alert">{error}</p>}
-        {notice && <p className="admin-success" role="status">{notice}</p>}
-        <button className="admin-primary-button" type="submit" disabled={busy}>{busy ? copy.loading : copy.connect}</button>
-        {!recovery && <button className="admin-text-button" type="button" onClick={sendResetLink} disabled={busy || !email}>{copy.forgotPassword}</button>}
-      </form>
+      <header className="admin-login-header">
+        <Link className="admin-login-brand" to="/" aria-label={login.backToSite}>
+          <img src={asset('images/vka-badge.svg')} alt="" aria-hidden="true" width="42" height="42" />
+          <span>
+            <strong>Alex K. VEGBE</strong>
+            <small>{login.brandSubtitle}</small>
+          </span>
+        </Link>
+        <div className="admin-login-controls">
+          <div className="admin-login-language" role="group" aria-label={login.languageLabel}>
+            <button type="button" aria-pressed={lang === 'fr'} onClick={() => { if (lang !== 'fr') toggleLang() }}>FR</button>
+            <button type="button" aria-pressed={lang === 'en'} onClick={() => { if (lang !== 'en') toggleLang() }}>EN</button>
+          </div>
+          <Link className="admin-login-site-link" to="/">
+            <FaArrowLeft aria-hidden="true" />
+            {login.backToSite}
+          </Link>
+        </div>
+      </header>
+
+      <div className="admin-login-layout">
+        <section className="admin-login-hero" aria-labelledby="admin-login-hero-title">
+          <div className="admin-login-hero-content">
+            <span className="admin-login-kicker">{login.heroEyebrow}</span>
+            <h2 id="admin-login-hero-title">{login.heroTitle}</h2>
+            <p>{login.heroDescription}</p>
+          </div>
+          <div className="admin-login-trust">
+            <FaShieldAlt aria-hidden="true" />
+            <span>{login.heroFooter}</span>
+          </div>
+        </section>
+
+        <section className="admin-login-panel" aria-label={recovery ? login.newPassword : login.title}>
+          <form className="admin-login-card" onSubmit={submit}>
+            <span className="admin-login-icon"><FaShieldAlt aria-hidden="true" /></span>
+            <span className="admin-login-eyebrow">{login.eyebrow}</span>
+            <h1>{recovery ? login.newPassword : login.title}</h1>
+            <p className="admin-login-description">{recovery ? login.recoveryDescription : login.description}</p>
+            {!recovery && (
+              <label className="admin-login-field">
+                {login.email}
+                <input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
+              </label>
+            )}
+            <label className="admin-login-field">
+              {recovery ? login.newPassword : login.password}
+              <input
+                type="password"
+                minLength={recovery ? 10 : undefined}
+                autoComplete={recovery ? 'new-password' : 'current-password'}
+                required
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+            </label>
+            {error && <p className="admin-error" role="alert">{error}</p>}
+            {notice && <p className="admin-success" role="status">{notice}</p>}
+            <button className="admin-primary-button admin-login-submit" type="submit" disabled={busy}>
+              {busy ? login.loading : login.connect}
+            </button>
+            {!recovery && (
+              <button className="admin-login-forgot" type="button" onClick={sendResetLink} disabled={busy || !email}>
+                {login.forgotPassword}
+              </button>
+            )}
+          </form>
+        </section>
+      </div>
     </main>
   )
 }
@@ -409,9 +460,9 @@ export default function Administration() {
   }
 
   if (!isSupabaseConfigured) {
-    return <main className="admin-login"><section className="admin-login-card"><h1>{copy.title}</h1><p className="admin-error">{copy.configError}</p><Link className="admin-text-button" to="/">← Portfolio</Link></section></main>
+    return <main className="admin-config-screen"><section className="admin-login-card admin-config-card"><h1>{copy.title}</h1><p className="admin-error">{copy.configError}</p><Link className="admin-text-button" to="/">← Portfolio</Link></section></main>
   }
-  if (checking) return <main className="admin-login"><p role="status">{copy.loading}</p></main>
+  if (checking) return <main className="admin-login-loading"><p role="status">{copy.loading}</p></main>
   if (!user || !authorized) {
     return (
       <>
@@ -445,7 +496,19 @@ export default function Administration() {
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <div className="admin-sidebar-header">
-          <Link className="admin-brand" to="/"><img src={asset('images/vka-badge.svg')} alt="" aria-hidden="true" width="40" height="40" /><strong>Portfolio<br />Administration</strong></Link>
+          <Link
+            className="admin-brand"
+            to="/ae9"
+            onClick={() => {
+              setSection('overview')
+              setEditing(null)
+              setPage(0)
+              setNavOpen(false)
+            }}
+          >
+            <img src={asset('images/vka-badge.svg')} alt="" aria-hidden="true" width="40" height="40" />
+            <strong>Portfolio<br />Administration</strong>
+          </Link>
           <button
             className="tool-btn nav-toggle admin-nav-toggle"
             type="button"
