@@ -11,7 +11,6 @@ import Home from './pages/Home'
 import { useSettings } from './context/SettingsContext'
 import { addGoogleVerification, setPageSeo, setPersonStructuredData, setRobotsMeta, SITE_URL } from './services/seo'
 
-const EditorialPage = lazy(() => import('./pages/EditorialPage'))
 const AnagramGame = lazy(() => import('./pages/AnagramGame'))
 const LoanCalculator = lazy(() => import('./pages/LoanCalculator'))
 const Challenge = lazy(() => import('./components/Challenge'))
@@ -23,14 +22,13 @@ const WhatsAppButton = lazy(() => import('./components/WhatsAppButton'))
 const AllProjects = lazy(() => import('./pages/AllProjects'))
 
 const staticRoutes = new Set([
-  '/', '/ae9', '/actualites', '/articles', '/lettres-mysteres',
+  '/', '/ae9', '/lettres-mysteres',
   '/calculateur-pret', '/defis/arduino', '/defis/creation-web',
   '/mentions-legales', '/confidentialite', '/projets',
 ])
 
 function isKnownRoute(pathname) {
   return staticRoutes.has(pathname) ||
-    /^\/(actualites|articles)\/[^/]+$/.test(pathname) ||
     /^\/projets\/[^/]+$/.test(pathname)
 }
 
@@ -64,6 +62,28 @@ export default function App() {
       navigate(location.hash.slice(1), { replace: true })
     }
   }, [location.hash, navigate])
+
+  useEffect(() => {
+    const openAdministration = (event) => {
+      if (
+        !event.ctrlKey ||
+        !event.altKey ||
+        event.shiftKey ||
+        event.metaKey ||
+        event.repeat ||
+        event.isComposing ||
+        event.key.toLowerCase() !== 'a'
+      ) return
+
+      if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return
+
+      event.preventDefault()
+      navigate('/ae9')
+    }
+
+    window.addEventListener('keydown', openAdministration)
+    return () => window.removeEventListener('keydown', openAdministration)
+  }, [navigate])
 
   useEffect(() => {
     setPersonStructuredData()
@@ -140,10 +160,6 @@ export default function App() {
           <Route path="/mentions-legales" element={<Page><Suspense fallback={<PageLoading />}><LegalPage type="notice" /></Suspense></Page>} />
           <Route path="/confidentialite" element={<Page><Suspense fallback={<PageLoading />}><LegalPage type="privacy" /></Suspense></Page>} />
           <Route path="/" element={<Page><Home /></Page>} />
-          <Route path="/actualites" element={<Page><Suspense fallback={<PageLoading />}><EditorialPage type="actualites" /></Suspense></Page>} />
-          <Route path="/actualites/:slug" element={<Page><Suspense fallback={<PageLoading />}><EditorialPage type="actualites" /></Suspense></Page>} />
-          <Route path="/articles" element={<Page><Suspense fallback={<PageLoading />}><EditorialPage type="articles" /></Suspense></Page>} />
-          <Route path="/articles/:slug" element={<Page><Suspense fallback={<PageLoading />}><EditorialPage type="articles" /></Suspense></Page>} />
           <Route path="/lettres-mysteres" element={<Page><Suspense fallback={<PageLoading />}><AnagramGame /></Suspense></Page>} />
           <Route path="/calculateur-pret" element={<Page><Suspense fallback={<PageLoading />}><LoanCalculator /></Suspense></Page>} />
           <Route path="/defis/arduino" element={<Page><Suspense fallback={<PageLoading />}><Challenge challengeId="arduino" /></Suspense></Page>} />

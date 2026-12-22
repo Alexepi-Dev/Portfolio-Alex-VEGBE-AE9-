@@ -4,6 +4,7 @@ import { services as serviceKeys, socials } from '../data/content'
 import useGoToSection from '../hooks/useGoToSection'
 import { asset } from '../utils'
 import { trackEvent } from '../services/tracker'
+import Marquee from './Marquee'
 
 const icons = { linkedin: FaLinkedin, github: FaGithub, facebook: FaFacebook, email: FaEnvelope }
 
@@ -22,6 +23,9 @@ export default function Footer() {
 
   return (
     <footer>
+      <div className="footer-marquee-wrap" aria-hidden="true">
+        <Marquee items={t.marquee} variant="footer" label={t.footer.marqueeLabel || t.marqueeLabel} showToggle={false} />
+      </div>
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">

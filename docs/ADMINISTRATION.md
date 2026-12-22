@@ -4,11 +4,12 @@ L’espace de gestion se trouve sur `/ae9`. L’ancien CMS Decap et les ancienne
 
 ## Accès et sécurité
 
+- Le raccourci clavier `Ctrl+Alt+A` ouvre `/ae9`; il ne contourne pas la connexion administrateur.
 - Connexion Supabase Auth par adresse e-mail et mot de passe.
 - L’accès est refusé si l’UUID de l’utilisateur n’est pas dans `public.admin_users`.
 - Les tables et objets Storage sont protégés par RLS et les politiques administrateur.
 - La récupération de mot de passe utilise l’e-mail Supabase Auth.
-- Une session inactive est fermée après 30 minutes.
+- Une session inactive est fermée après 10 minutes.
 - La clé publique Supabase peut être présente dans le navigateur; n’exposez jamais `service_role`.
 - La connexion d’administration passe par la fonction Edge `admin-sign-in`. Après 3 échecs en 3 minutes, toutes les connexions via le formulaire sont bloquées pendant 5 minutes. Aucun e-mail ni adresse IP n’est conservé; un événement de verrouillage est ajouté à **Activité**.
 - La fonction doit être déployée avec les origines du site dans `ALLOWED_ORIGINS`. Les limites natives Supabase Auth restent nécessaires pour les appels directs à l’API Auth, qui ne passent pas par le formulaire du site.
@@ -17,7 +18,7 @@ L’espace de gestion se trouve sur `/ae9`. L’ancien CMS Decap et les ancienne
 
 ### Tableau de bord et publications
 
-Les publications incluent actualités et articles. L’éditeur permet :
+Les publications incluent actualités et articles. Elles restent gérables ici, mais leurs pages publiques (`/actualites` et `/articles`) sont désactivées. L’éditeur permet :
 
 - titres, résumés et corps en français et en anglais;
 - URL, catégorie, mots-clés, image et date;

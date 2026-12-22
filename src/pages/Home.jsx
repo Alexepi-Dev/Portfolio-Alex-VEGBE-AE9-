@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import Hero from '../components/Hero'
 import Marquee from '../components/Marquee'
@@ -15,8 +15,6 @@ import Testimonials from '../components/Testimonials'
 import FAQ from '../components/FAQ'
 import ProjectCallout from '../components/ProjectCallout'
 import { scrollToSection } from '../utils'
-
-const EditorialSection = lazy(() => import('../components/EditorialSection'))
 
 export default function Home() {
   const { state, hash } = useLocation()
@@ -36,9 +34,6 @@ export default function Home() {
       <Services />
       <Projects />
       <CommissionSection />
-      <Suspense fallback={null}>
-        <EditorialSection />
-      </Suspense>
       <Skills />
       <Journey />
       <ChallengeCatalog />

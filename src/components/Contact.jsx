@@ -3,10 +3,11 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FaEnvelope, FaFileDownload, FaMapMarkerAlt, FaPaperPlane, FaWhatsapp } from 'react-icons/fa'
 import { useSettings } from '../context/SettingsContext'
-import { FORMSPREE_URL } from '../data/content'
+import { FORMSPREE_URL, offerDetails } from '../data/content'
 import { isSupabaseConfigured, supabase } from '../services/supabase'
 import { asset } from '../utils'
 import Reveal from './Reveal'
+import Magnetic from './Magnetic'
 import { trackEvent } from '../services/tracker'
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim()
@@ -14,14 +15,15 @@ const TURNSTILE_SCRIPT_ID = 'cloudflare-turnstile-api'
 const subjectKeys = ['quote', 'collaboration', 'legal', 'other']
 
 function getEmptyForm(subject = 'other') {
-  return { nom: '', email: '', subject, message: '' }
+  return { nom: '', email: '', subject, service: '', message: '' }
 }
 
 export default function Contact() {
   const { t, siteSettings } = useSettings()
   const [searchParams] = useSearchParams()
   const requestedSubject = subjectKeys.includes(searchParams.get('subject')) ? searchParams.get('subject') : 'other'
-  const [values, setValues] = useState(() => getEmptyForm(requestedSubject))
+  const requestedService = offerDetails.some(({ id }) => id === searchParams.get('service')) ? searchParams.get('service') : ''
+  const [values, setValues] = useState(() => ({ ...getEmptyForm(requestedSubject), service: requestedService }))
   const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
@@ -32,8 +34,8 @@ export default function Contact() {
   const turnstileWidget = useRef(null)
 
   useEffect(() => {
-    setValues((current) => ({ ...current, subject: requestedSubject }))
-  }, [requestedSubject])
+    setValues((current) => ({ ...current, subject: requestedSubject, service: requestedService }))
+  }, [requestedSubject, requestedService])
 
   useEffect(() => {
     if (!toast) return undefined
@@ -102,6 +104,17 @@ export default function Contact() {
       return
     }
 
+    const selectedOffer = offerDetails.find(({ id }) => id === values.service)
+    if (values.subject === 'quote' && !selectedOffer) {
+      setError(t.contact.serviceRequired)
+      setStatus('error')
+      return
+    }
+    const serviceName = selectedOffer ? t.orders.offers[selectedOffer.id].title : ''
+    const messageSubject = values.subject === 'quote'
+      ? `${t.contact.subjects.quote} : ${serviceName}`
+      : t.contact.subjects[values.subject]
+
     setStatus('sending'); setError('')
     try {
       if (TURNSTILE_SITE_KEY) {
@@ -110,7 +123,7 @@ export default function Contact() {
           body: {
             name: values.nom.trim(),
             email: values.email.trim(),
-            subject: t.contact.subjects[values.subject],
+            subject: messageSubject,
             message: values.message.trim(),
             privacyConsent: consent,
             token: turnstileToken,
@@ -122,7 +135,7 @@ export default function Contact() {
         const { error: saveError } = await supabase.from('contact_messages').insert({
           name: values.nom.trim(),
           email: values.email.trim(),
-          subject: t.contact.subjects[values.subject],
+          subject: messageSubject,
           message: values.message.trim(),
           privacy_consent: consent,
         })
@@ -133,6 +146,8 @@ export default function Contact() {
         ...values,
         nom: values.nom.trim(),
         email: values.email.trim(),
+        subject: messageSubject,
+        service: values.subject === 'quote' ? serviceName : '',
         message: values.message.trim(),
         website: honeypot,
       }
@@ -174,19 +189,19 @@ export default function Contact() {
           </div>
           <div className="contact-extras">
             {siteSettings.cvPath && (
-              <a href={siteSettings.cvPath.startsWith('http') ? siteSettings.cvPath : asset(siteSettings.cvPath)} download="CV-Alex-VEGBE.pdf" className="btn btn-ghost" onClick={() => trackEvent('cv_download')}>
+              <Magnetic><a href={siteSettings.cvPath.startsWith('http') ? siteSettings.cvPath : asset(siteSettings.cvPath)} download="CV-Alex-VEGBE.pdf" className="btn btn-ghost" onClick={() => trackEvent('cv_download')}>
                 <FaFileDownload aria-hidden="true" /> {t.contact.downloadCv}
-              </a>
+              </a></Magnetic>
             )}
             {siteSettings.email && (
-              <a href={`mailto:${siteSettings.email}`} className="btn btn-ghost" onClick={() => trackEvent('email_click')}>
+              <Magnetic><a href={`mailto:${siteSettings.email}`} className="btn btn-ghost" onClick={() => trackEvent('email_click')}>
                 <FaEnvelope aria-hidden="true" /> {t.contact.directEmail}
-              </a>
+              </a></Magnetic>
             )}
             {siteSettings.whatsapp && (
-              <a href={siteSettings.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost" onClick={() => trackEvent('whatsapp_click')}>
+              <Magnetic><a href={siteSettings.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-ghost" onClick={() => trackEvent('whatsapp_click')}>
                 <FaWhatsapp aria-hidden="true" /> {t.contact.directWhatsapp}
-              </a>
+              </a></Magnetic>
             )}
             {siteSettings.location && (
               <span className="contact-location"><FaMapMarkerAlt aria-hidden="true" /> {siteSettings.location}</span>
@@ -214,6 +229,11 @@ export default function Contact() {
           <select id="contact-subject" name="subject" required value={values.subject} onChange={onChange}>
             {subjectKeys.map((key) => <option key={key} value={key}>{t.contact.subjects[key]}</option>)}
           </select>
+          <label className="contact-field-label" htmlFor="contact-service">{t.contact.service}</label>
+          <select id="contact-service" name="service" required={values.subject === 'quote'} value={values.service} onChange={onChange}>
+            <option value="">{t.contact.servicePlaceholder}</option>
+            {offerDetails.map(({ id }) => <option key={id} value={id}>{t.orders.offers[id].title}</option>)}
+          </select>
           <label className="sr-only" htmlFor="contact-message">{t.contact.message}</label>
           <textarea id="contact-message" name="message" rows="5" placeholder={t.contact.message} maxLength={5000} required value={values.message} onChange={onChange} />
           <label className="contact-consent">
@@ -227,9 +247,18 @@ export default function Contact() {
             </div>
           )}
           {status === 'error' && <p className="form-error" role="alert">{error}</p>}
-          <button type="submit" className="btn btn-full" disabled={status === 'sending'}>
-            {status === 'sending' ? t.contact.sending : t.contact.send} <FaPaperPlane aria-hidden="true" />
-          </button>
+          <Magnetic className="magnetic-full">
+            <button type="submit" className="btn btn-full" disabled={status === 'sending'}>
+              {status === 'sending' ? t.contact.sending : t.contact.send}
+              <motion.span
+                aria-hidden="true"
+                animate={status === 'sending' ? { x: [0, 5, 0], y: [0, -3, 0] } : { x: 0, y: 0 }}
+                transition={status === 'sending' ? { duration: 0.75, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.18 }}
+              >
+                <FaPaperPlane />
+              </motion.span>
+            </button>
+          </Magnetic>
         </Reveal>
       </div>
 

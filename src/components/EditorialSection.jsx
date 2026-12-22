@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { useSettings } from '../context/SettingsContext'
 import { loadEditorialCollection } from '../services/editorialContent'
 import SectionHeader from './SectionHeader'
@@ -9,6 +10,12 @@ function formatDate(date, lang) {
     dateStyle: 'long',
     timeZone: 'UTC',
   }).format(new Date(date))
+}
+
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } }
+const card = {
+  hidden: { opacity: 0, y: 26 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
 }
 
 export default function EditorialSection() {
@@ -39,9 +46,9 @@ export default function EditorialSection() {
   return (
     <section id="publications" className="editorial-section container">
       <SectionHeader title={t.editorial.publications} />
-      <div className="editorial-grid">
+      <motion.div className="editorial-grid" variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
         {entries.map((entry) => (
-          <article className="editorial-card" key={entry.slug}>
+          <motion.article className="editorial-card editorial-card-reveal" key={entry.slug} variants={card}>
             {entry.cover && (
               <Link to={`/${entry.type}/${entry.slug}`} className="editorial-card-image">
                 <img src={entry.cover} alt="" width="1400" height="788" loading="lazy" />
@@ -58,9 +65,9 @@ export default function EditorialSection() {
                 {t.editorial.readMore}
               </Link>
             </div>
-          </article>
+          </motion.article>
         ))}
-      </div>
+      </motion.div>
       <div className="editorial-actions">
         <Link className="btn-link" to="/actualites">{t.editorial.moreNews}</Link>
         <Link className="btn-link btn-ghost" to="/articles">{t.editorial.moreArticles}</Link>

@@ -10,7 +10,6 @@ import {
   FaHistory,
   FaImages,
   FaRegEnvelope,
-  FaRegFileAlt,
   FaSignOutAlt,
   FaShieldAlt,
   FaTh,
@@ -21,6 +20,7 @@ import { marked } from 'marked'
 import { isSupabaseConfigured, supabase } from '../services/supabase'
 import { signInAdmin } from '../services/adminAuth'
 import { useSettings } from '../context/SettingsContext'
+import AdminDashboardHome from '../components/admin/AdminDashboardHome'
 import AnalyticsDashboard from '../components/admin/AnalyticsDashboard'
 import { ActivityLog, MessagesInbox, ProjectManager, SiteSettingsEditor } from '../components/admin/ManagementSections'
 import { asset } from '../utils'
@@ -44,7 +44,7 @@ const EMPTY_ENTRY = {
 
 const copy = {
   title: 'Administration',
-  subtitle: 'Gérez les articles, actualités et médias de votre portfolio.',
+  subtitle: 'Gérez les projets, messages, médias et paramètres de votre portfolio.',
   signOut: 'Déconnexion',
   overview: 'Vue d’ensemble',
   entries: 'Publications',
@@ -76,10 +76,6 @@ const copy = {
   upload: 'Téléverser une image',
   empty: 'Aucune publication pour le moment.',
   loading: 'Chargement…',
-  publishedCount: 'Publications en ligne',
-  draftsCount: 'Brouillons',
-  totalCount: 'Total des publications',
-  recent: 'Dernières publications',
   visitSite: 'Voir le site',
   back: 'Retour aux publications',
   configError: 'Supabase n’est pas configuré. Ajoutez VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY à votre environnement.',
@@ -173,7 +169,7 @@ function AdminSignIn({ onSignedIn, recovery = false, onPasswordUpdated }) {
   }
 
   return (
-    <main className="admin-login">
+    <main className="admin-login admin-light-theme">
       <header className="admin-login-header">
         <Link className="admin-login-brand" to="/" aria-label={login.backToSite}>
           <img src={asset('images/vka-badge.svg')} alt="" aria-hidden="true" width="42" height="42" />
@@ -421,8 +417,8 @@ export default function Administration() {
   }, [checkUser])
 
   useEffect(() => {
-    if (authorized) loadEntries()
-  }, [authorized, loadEntries])
+    if (authorized && section === 'entries') loadEntries()
+  }, [authorized, section, loadEntries])
 
   const visibleEntries = useMemo(() => entries.filter((entry) => (
     (activeFilter === 'all' || entry.type === activeFilter || entry.status === activeFilter) &&
@@ -430,20 +426,25 @@ export default function Administration() {
   )), [activeFilter, entries, search])
   const pageSize = 10
   const pagedEntries = visibleEntries.slice(page * pageSize, (page + 1) * pageSize)
-  const publishedCount = entries.filter((entry) => entry.status === 'published').length
-  const draftCount = entries.length - publishedCount
+
+  function navigateToSection(nextSection) {
+    setNavOpen(false)
+    setSection(nextSection)
+    setEditing(null)
+    setPage(0)
+  }
 
   useEffect(() => {
     if (!authorized) return undefined
     let timer
     const expireSession = async () => {
-      setError('Votre session administrateur a expiré après 30 minutes d’inactivité.')
+      setError('Votre session administrateur a expiré après 10 minutes d’inactivité.')
       const { error: signOutError } = await supabase.auth.signOut({ scope: 'local' })
       if (signOutError) setError(`Impossible de fermer la session : ${signOutError.message}`)
     }
     const resetTimer = () => {
       window.clearTimeout(timer)
-      timer = window.setTimeout(expireSession, 30 * 60 * 1000)
+      timer = window.setTimeout(expireSession, 10 * 60 * 1000)
     }
     const activityEvents = ['pointerdown', 'keydown', 'scroll', 'touchstart']
     activityEvents.forEach((event) => window.addEventListener(event, resetTimer, { passive: true }))
@@ -460,14 +461,14 @@ export default function Administration() {
   }
 
   if (!isSupabaseConfigured) {
-    return <main className="admin-config-screen"><section className="admin-login-card admin-config-card"><h1>{copy.title}</h1><p className="admin-error">{copy.configError}</p><Link className="admin-text-button" to="/">← Portfolio</Link></section></main>
+    return <main className="admin-config-screen admin-light-theme"><section className="admin-login-card admin-config-card"><h1>{copy.title}</h1><p className="admin-error">{copy.configError}</p><Link className="admin-text-button" to="/">← Portfolio</Link></section></main>
   }
-  if (checking) return <main className="admin-login-loading"><p role="status">{copy.loading}</p></main>
+  if (checking) return <main className="admin-login-loading admin-light-theme"><p role="status">{copy.loading}</p></main>
   if (!user || !authorized) {
     return (
       <>
         <AdminSignIn onSignedIn={checkUser} recovery={passwordRecovery} onPasswordUpdated={() => setPasswordRecovery(false)} />
-        {user && !authorized && <p className="admin-access-error" role="alert">{error || copy.accessDenied}<button className="admin-text-button" type="button" onClick={signOut}>{copy.signOut}</button></p>}
+        {user && !authorized && <p className="admin-access-error admin-light-theme" role="alert">{error || copy.accessDenied}<button className="admin-text-button" type="button" onClick={signOut}>{copy.signOut}</button></p>}
       </>
     )
   }
@@ -493,7 +494,7 @@ export default function Administration() {
   }
 
   return (
-    <div className="admin-shell">
+    <div className="admin-shell admin-light-theme">
       <aside className="admin-sidebar">
         <div className="admin-sidebar-header">
           <Link
@@ -525,7 +526,6 @@ export default function Administration() {
           <nav aria-label="Administration">
             {[
               ['overview', copy.overview, FaTh],
-              ['entries', copy.entries, FaRegFileAlt],
               ['projects', copy.projects, FaGem],
               ['messages', copy.messages, FaRegEnvelope],
               ['media', copy.media, FaImages],
@@ -533,7 +533,7 @@ export default function Administration() {
               ['visits', copy.visits, FaChartBar],
               ['settings', copy.settings, FaCog],
             ].map(([key, label, Icon]) => (
-              <button key={key} type="button" className={section === key ? 'is-active' : ''} aria-current={section === key ? 'page' : undefined} onClick={() => { setNavOpen(false); setSection(key); setEditing(null); setPage(0) }}>
+              <button key={key} type="button" className={section === key ? 'is-active' : ''} aria-current={section === key ? 'page' : undefined} onClick={() => navigateToSection(key)}>
                 <Icon className="admin-nav-icon" aria-hidden="true" /> <span>{label}</span>
               </button>
             ))}
@@ -547,15 +547,11 @@ export default function Administration() {
           {editing ? <EntryEditor entry={editing.id ? editing : null} onCancel={() => setEditing(null)} onSaved={saveEntry} /> : (
             <>
               {section === 'overview' && (
-                <>
-                  <div className="admin-page-heading"><div><span className="admin-eyebrow">TABLEAU DE BORD</span><h1>{copy.title}</h1><p>{copy.subtitle}</p></div><button className="admin-primary-button" onClick={() => setEditing({})}>＋ {copy.create}</button></div>
-                  <div className="admin-stat-grid">
-                    <article><span>{copy.totalCount}</span><strong>{entries.length}</strong><small>Actualités et articles</small></article>
-                    <article><span>{copy.publishedCount}</span><strong>{publishedCount}</strong><small>Visibles sur le site</small></article>
-                    <article><span>{copy.draftsCount}</span><strong>{draftCount}</strong><small>En cours de rédaction</small></article>
-                  </div>
-                  <section className="admin-list-panel"><div className="admin-panel-heading"><h2>{copy.recent}</h2><button className="admin-text-button" onClick={() => setSection('entries')}>Tout voir →</button></div>{renderEntryRows(entries.slice(0, 5), (entry) => setEditing(entry), removeEntry)}</section>
-                </>
+                <AdminDashboardHome
+                  title={copy.title}
+                  subtitle="Consultez les derniers messages et la fréquentation du site."
+                  onNavigate={navigateToSection}
+                />
               )}
               {section === 'entries' && (
                 <>

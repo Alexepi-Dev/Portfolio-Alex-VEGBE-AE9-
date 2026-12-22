@@ -1,6 +1,5 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { parse } from 'yaml'
 import { loadEnv } from 'vite'
 import { physicalProjects, webProjects } from '../src/data/content.js'
 
@@ -10,8 +9,6 @@ const DEFAULT_SITE_URL = 'https://alexvegbe.vercel.app'
 const STATIC_PATHS = [
   '/',
   '/projets',
-  '/actualites',
-  '/articles',
   '/lettres-mysteres',
   '/calculateur-pret',
   '/defis/arduino',
@@ -55,25 +52,6 @@ export function buildSitemap(entries) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`
 }
 
-async function getMarkdownRoutes(type) {
-  const directory = path.join(ROOT, 'src', 'content', type)
-  const files = await readdir(directory, { withFileTypes: true })
-  const routes = []
-  for (const file of files) {
-    if (!file.isFile() || !file.name.endsWith('.md')) continue
-    const source = await readFile(path.join(directory, file.name), 'utf8')
-    const frontMatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)
-    if (!frontMatter) continue
-    const attributes = parse(frontMatter[1]) || {}
-    if (attributes.status === 'draft' || !attributes.title || !attributes.date || Number.isNaN(Date.parse(attributes.date))) continue
-    routes.push({
-      path: `/${type}/${file.name.replace(/\.md$/i, '')}`,
-      lastmod: attributes.date instanceof Date ? attributes.date.toISOString() : attributes.date,
-    })
-  }
-  return routes
-}
-
 async function getSupabaseRoutes() {
   const projectUrl = process.env.VITE_SUPABASE_URL?.trim()
   const publishableKey = process.env.VITE_SUPABASE_ANON_KEY?.trim()
@@ -84,7 +62,6 @@ async function getSupabaseRoutes() {
     apikey: publishableKey,
     Authorization: `Bearer ${publishableKey}`,
   }
-  const now = new Date().toISOString()
   const fetchRows = async (table, params) => {
     const response = await fetch(`${baseUrl}/rest/v1/${table}?${params}`, { headers })
     if (!response.ok) {
@@ -93,62 +70,29 @@ async function getSupabaseRoutes() {
     return response.json()
   }
 
-  const editorialPromise = (async () => {
-    const query = new URLSearchParams({
-      select: 'type,slug,date,publish_at',
-      status: 'eq.published',
-      or: `(publish_at.is.null,publish_at.lte.${now})`,
-    })
-    try {
-      return await fetchRows('editorial_entries', query)
-    } catch (error) {
-      if (!error.message.includes('publish_at')) throw error
-      console.warn('Sitemap: publish_at is not present yet; querying published entries without scheduled dates.')
-      return fetchRows('editorial_entries', new URLSearchParams({ select: 'type,slug,date', status: 'eq.published' }))
-    }
-  })()
-
-  const projectsPromise = fetchRows('projects', new URLSearchParams({
-    select: 'id,updated_at',
-    published: 'eq.true',
-  }))
-
-  const [editorialResult, projectsResult] = await Promise.allSettled([editorialPromise, projectsPromise])
-  const routes = []
-  if (editorialResult.status === 'fulfilled') {
-    routes.push(...editorialResult.value.flatMap((entry) => {
-      if (!['actualites', 'articles'].includes(entry.type) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.slug)) return []
-      if (entry.publish_at && Date.parse(entry.publish_at) > Date.now()) return []
-      return [{ path: `/${entry.type}/${encodeURIComponent(entry.slug)}`, lastmod: entry.date }]
+  try {
+    const projects = await fetchRows('projects', new URLSearchParams({
+      select: 'id,updated_at',
+      published: 'eq.true',
     }))
-  } else {
-    console.warn('Sitemap: unable to load Supabase editorial entries; local Markdown entries are still included.', editorialResult.reason.message)
-  }
-  if (projectsResult.status === 'fulfilled') {
-    routes.push(...projectsResult.value.flatMap((project) => (
+    return projects.flatMap((project) => (
       /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.id)
         ? [{ path: `/projets/${encodeURIComponent(project.id)}`, lastmod: project.updated_at }]
         : []
-    )))
-  } else {
-    console.warn('Sitemap: unable to load Supabase projects; static projects are still included.', projectsResult.reason.message)
+    ))
+  } catch (error) {
+    console.warn('Sitemap: unable to load Supabase projects; static projects are still included.', error.message)
+    return []
   }
-  return routes
 }
 
 export async function collectSitemapEntries() {
   const projectRoutes = [...physicalProjects, ...webProjects].map(({ id }) => ({ path: `/projets/${id}` }))
-  const [news, articles, published] = await Promise.all([
-    getMarkdownRoutes('actualites'),
-    getMarkdownRoutes('articles'),
-    getSupabaseRoutes(),
-  ])
+  const publishedProjects = await getSupabaseRoutes()
   return [
     ...STATIC_PATHS.map((route) => ({ path: route })),
     ...projectRoutes,
-    ...news,
-    ...articles,
-    ...published,
+    ...publishedProjects,
   ]
 }
 

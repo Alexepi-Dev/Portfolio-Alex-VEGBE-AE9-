@@ -12,7 +12,7 @@ const write = (key, value) => { try { localStorage.setItem(key, value) } catch {
 function getInitialTheme() {
   const saved = read('theme')
   if (saved === 'dark' || saved === 'light') return saved
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return 'light'
 }
 
 export function SettingsProvider({ children }) {
@@ -54,19 +54,6 @@ export function SettingsProvider({ children }) {
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#070d22' : '#fbf8f4')
   }, [theme])
-
-  useEffect(() => {
-    const mq = window.matchMedia?.('(prefers-color-scheme: dark)')
-    if (!mq) return undefined
-    const onChange = (event) => {
-      const saved = read('theme')
-      if (saved !== 'dark' && saved !== 'light') {
-        setTheme(event.matches ? 'dark' : 'light')
-      }
-    }
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
 
   const toggleLang = useCallback(() => setLang((l) => (l === 'fr' ? 'en' : 'fr')), [])
   const toggleTheme = useCallback(() => {

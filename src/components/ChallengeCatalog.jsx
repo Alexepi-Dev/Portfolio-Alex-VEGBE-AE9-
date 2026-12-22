@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { FaArrowRight } from 'react-icons/fa'
 import { useSettings } from '../context/SettingsContext'
@@ -20,13 +20,15 @@ export default function ChallengeCatalog() {
         {Object.keys(challengeSets).map((id, index) => (
           <motion.article
             key={id}
-            className="challenge-card"
+            className="challenge-card challenge-card-interactive"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
             whileHover={{ y: -6 }}
+            whileTap={{ scale: 0.995 }}
           >
+            <motion.span className="challenge-card-spark" aria-hidden="true" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.15 + index * 0.1 }} />
             <h3>{c.challengeNames[id]}</h3>
             <p>{c[challengeSets[id].subtitleKey]}</p>
             <Link className="btn-link" to={challengeRoutes[id]}>

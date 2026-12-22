@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FaEnvelope, FaFileDownload, FaMousePointer, FaProjectDiagram, FaSyncAlt, FaWhatsapp } from 'react-icons/fa'
+import { FaEnvelope, FaMousePointer, FaProjectDiagram, FaSyncAlt } from 'react-icons/fa'
 import { useSettings } from '../../context/SettingsContext'
 import { supabase } from '../../services/supabase'
 import { buildVisitsCsv, formatDuration, getAnalyticsDateRange, percentChange, sumBy } from '../../services/visitAnalytics'
@@ -38,11 +38,8 @@ const copyByLanguage = {
     topPages: 'Pages les plus vues',
     conversions: 'Conversions',
     contact: 'Clics contact',
-    whatsapp: 'Clics WhatsApp',
     email: 'Clics e-mail',
-    cv: 'Téléchargements CV',
     project: 'Clics projets',
-    form: 'Formulaires envoyés',
     locations: 'Pays et villes',
     devices: 'Appareils',
     browsers: 'Navigateurs',
@@ -97,11 +94,8 @@ const copyByLanguage = {
     topPages: 'Top pages',
     conversions: 'Conversions',
     contact: 'Contact clicks',
-    whatsapp: 'WhatsApp clicks',
     email: 'Email clicks',
-    cv: 'CV downloads',
     project: 'Project clicks',
-    form: 'Form submissions',
     locations: 'Countries and cities',
     devices: 'Devices',
     browsers: 'Browsers',
@@ -403,11 +397,8 @@ export default function AnalyticsDashboard() {
   ] : []
   const conversionCards = [
     { key: 'contact_click', label: labels.contact, Icon: FaMousePointer },
-    { key: 'whatsapp_click', label: labels.whatsapp, Icon: FaWhatsapp },
     { key: 'email_click', label: labels.email, Icon: FaEnvelope },
-    { key: 'cv_download', label: labels.cv, Icon: FaFileDownload },
     { key: 'project_click', label: labels.project, Icon: FaProjectDiagram },
-    { key: 'form_submit', label: labels.form, Icon: FaEnvelope },
   ]
 
   return (

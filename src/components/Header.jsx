@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
 import { FaArrowRight, FaBars, FaMoon, FaSun, FaTimes } from 'react-icons/fa'
 import { useSettings } from '../context/SettingsContext'
-import { hasEditorialPublications } from '../services/editorialContent'
 import { testimonials } from '../data/content'
 import useGoToSection from '../hooks/useGoToSection'
 import { asset } from '../utils'
@@ -11,19 +11,14 @@ import { trackEvent } from '../services/tracker'
 export default function Header() {
   const { t, lang, theme, toggleLang, toggleTheme } = useSettings()
   const { pathname } = useLocation()
+  const reduce = useReducedMotion()
   const [open, setOpen] = useState(false)
-  const [hasPublications, setHasPublications] = useState(false)
   const [active, setActive] = useState('')
+  const [indicator, setIndicator] = useState({ x: 0, width: 0, opacity: 0 })
+  const navListRef = useRef(null)
+  const itemRefs = useRef({})
   const close = useCallback(() => setOpen(false), [])
   const goToSection = useGoToSection(close)
-
-  useEffect(() => {
-    let alive = true
-    hasEditorialPublications(lang).then((available) => {
-      if (alive) setHasPublications(available)
-    }).catch((error) => console.error('Unable to determine whether publications are available.', error))
-    return () => { alive = false }
-  }, [lang])
 
   const links = useMemo(() => {
     const all = [
@@ -32,7 +27,6 @@ export default function Header() {
       { id: 'services', label: t.nav.services },
       { id: 'projets', label: t.nav.projects },
       { id: 'commander', label: t.nav.orders },
-      { id: 'publications', label: t.editorial.publications },
       { id: 'competences', label: t.nav.skills },
       { id: 'parcours', label: t.nav.journey },
       { id: 'defi', label: t.nav.challenge },
@@ -41,10 +35,9 @@ export default function Header() {
       { id: 'faq', label: t.nav.faq },
       { id: 'contact', label: t.nav.contact },
     ]
-    return hasPublications ? all : all.filter(({ id }) => id !== 'publications')
-  }, [t, hasPublications])
+    return all
+  }, [t])
 
-  // Met en évidence la section visible (page d'accueil uniquement)
   useEffect(() => {
     if (pathname !== '/') { setActive(''); return undefined }
     const onScroll = () => {
@@ -62,6 +55,25 @@ export default function Header() {
 
   useEffect(() => { setOpen(false) }, [pathname])
 
+  const updateIndicator = useCallback(() => {
+    const list = navListRef.current
+    const link = active ? itemRefs.current[active] : null
+    if (!list || !link || window.matchMedia?.('(max-width: 1200px)')?.matches) {
+      setIndicator((prev) => (prev.opacity === 0 ? prev : { ...prev, opacity: 0 }))
+      return
+    }
+    const listRect = list.getBoundingClientRect()
+    const rect = link.getBoundingClientRect()
+    const next = { x: rect.left - listRect.left + 10, width: Math.max(0, rect.width - 20), opacity: 1 }
+    setIndicator((prev) => (prev.x === next.x && prev.width === next.width && prev.opacity === next.opacity ? prev : next))
+  }, [active])
+
+  useEffect(() => { updateIndicator() }, [updateIndicator, links, lang])
+  useEffect(() => {
+    window.addEventListener('resize', updateIndicator)
+    return () => window.removeEventListener('resize', updateIndicator)
+  }, [updateIndicator])
+
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -71,10 +83,11 @@ export default function Header() {
         </a>
 
         <nav id="main-nav" className={`main-nav ${open ? 'open' : ''}`} aria-label={t.nav.label}>
-          <ul>
+          <ul ref={navListRef}>
             {links.map(({ id, label }) => (
               <li key={id}>
                 <a
+                  ref={(node) => { itemRefs.current[id] = node }}
                   href={`#${id}`}
                   className={active === id ? 'active' : undefined}
                   aria-current={active === id ? 'true' : undefined}
@@ -87,6 +100,13 @@ export default function Header() {
                 </a>
               </li>
             ))}
+            <motion.span
+              className="nav-indicator"
+              aria-hidden="true"
+              initial={false}
+              animate={{ x: indicator.x, width: indicator.width, opacity: indicator.opacity }}
+              transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 38, mass: 0.3 }}
+            />
           </ul>
         </nav>
 

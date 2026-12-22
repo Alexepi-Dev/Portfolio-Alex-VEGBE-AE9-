@@ -7,9 +7,14 @@
   border: 1px solid color-mix(in srgb, var(--secondary) 40%, var(--border));
   background: color-mix(in srgb, var(--secondary) 9%, var(--surface));
 }
+.availability.on {
+  border-color: color-mix(in srgb, var(--success) 40%, var(--border));
+  background: color-mix(in srgb, var(--success) 9%, var(--surface));
+}
 .availability .dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--secondary); flex: none; }
+.availability.on .dot { background: var(--success); }
 .availability.on .dot::after {
-  content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--secondary);
+  content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--success);
   animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 .availability.off .dot { background: var(--text-muted); }
@@ -132,6 +137,34 @@
 .filter-chip:hover { color: var(--text); border-color: var(--secondary); transform: translateY(-2px); }
 .filter-chip.is-active { background: var(--primary); border-color: var(--primary); color: var(--on-color); }
 
+#projets > .section-header { margin-bottom: 0; }
+#projets > .section-header .section-title { margin-bottom: clamp(24px, 3vw, 34px); }
+#projets > .filter-bar {
+  width: 100%; margin: 0 auto clamp(28px, 4vw, 40px); gap: 10px;
+}
+#projets .filter-chip {
+  display: inline-flex; min-height: 44px; align-items: center; justify-content: center;
+  max-width: 100%; text-align: center;
+}
+#projets > .projects-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch;
+  gap: clamp(16px, 2vw, 24px);
+}
+#projets .project-card { height: auto; flex: 1 1 calc((100% - 48px) / 3); max-width: 380px; }
+#projets .project-image-container { height: auto; aspect-ratio: 16 / 10; }
+#projets .project-head { min-height: 2.7em; }
+#projets .project-head h3 { min-width: 0; overflow-wrap: anywhere; }
+#projets .project-tech-tags { align-content: flex-start; }
+
+@media (max-width: 900px) {
+  #projets .project-card { flex-basis: calc((100% - 24px) / 2); max-width: 520px; }
+}
+@media (max-width: 560px) {
+  #projets > .filter-bar { gap: 8px; margin-bottom: 28px; }
+  #projets .filter-chip { padding: 8px 14px; font-size: 0.85rem; }
+  #projets .project-card { flex-basis: 100%; max-width: 440px; }
+}
+
 /* ================================
    BANDE DE TECHNOLOGIES (défilement continu)
 ================================ */
@@ -193,12 +226,32 @@
 .timeline-item { position: relative; padding: 0 14px; text-align: center; }
 .timeline-item::before {
   content: ''; position: absolute; top: 31px; left: 0; right: 0; height: 2px;
-  background: linear-gradient(90deg, var(--primary), var(--amber)); opacity: 0.75;
+  background: linear-gradient(90deg, var(--primary), var(--amber)); opacity: 0.28;
 }
 .timeline-item:nth-child(4n + 1)::before { left: 50%; }
 .timeline-item:nth-child(4n)::before, .timeline-item:last-child::before { right: 50%; }
-.timeline-card { display: flex; flex-direction: column; align-items: center; gap: 0; transition: transform 0.25s ease; }
+.timeline-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; transition: transform 0.25s ease; }
+.timeline-card { transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease; }
 .timeline-card:hover { transform: translateY(-4px); }
+.timeline-item { transition: opacity 0.25s ease, filter 0.25s ease; }
+.timeline-item.is-active .timeline-card { transform: translateY(-3px); }
+.timeline-item.is-active .timeline-image,
+.timeline-item.is-active .timeline-icon {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 6px var(--background), 0 0 28px var(--glow);
+}
+.timeline-progress-line-vertical {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  top: 32px;
+  bottom: 32px;
+  left: 31px;
+  width: 2px;
+  transform-origin: top center;
+  background: linear-gradient(180deg, var(--primary), var(--amber));
+  box-shadow: 0 0 14px var(--glow);
+}
 .timeline-image {
   position: relative; z-index: 1; width: 64px; height: 64px; margin-bottom: 14px; padding: 7px; object-fit: contain;
   border-radius: 50%; background: var(--surface); border: 2px solid var(--primary);
@@ -226,6 +279,8 @@
 }
 @media (max-width: 560px) {
   .timeline { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .timeline-progress-line { display: none; }
+  .timeline-progress-line-vertical { display: block; }
   .timeline-item { padding: 0 0 0 84px; text-align: left; }
   .timeline-item:nth-child(n)::before { left: 31px; right: auto; top: 0; bottom: -30px; width: 2px; height: auto; }
   .timeline-item:first-child::before { top: 32px; }
@@ -266,6 +321,17 @@
 .faq-list details { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .faq-list summary { padding: 17px 20px; color: var(--text); font-weight: 700; cursor: pointer; }
 .faq-list details p { padding: 0 20px 18px; color: var(--text-light); }
+
+/* Accordion anim? */
+.faq-accordion { gap: 12px; }
+.faq-item { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; transition: border-color 0.25s, box-shadow 0.25s; }
+.faq-item.is-open { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); box-shadow: 0 10px 28px color-mix(in srgb, var(--primary) 8%, transparent); }
+.faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border: 0; background: transparent; color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.faq-question:hover { color: var(--secondary); }
+.faq-chevron { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--secondary); background: color-mix(in srgb, var(--secondary) 10%, transparent); font-size: 0.8rem; }
+.faq-answer { overflow: hidden; }
+.faq-answer-inner { padding: 0 20px 20px; }
+.faq-answer-inner p { color: var(--text-light); margin: 0; }
 .legal-page { max-width: 900px; }
 .legal-warning { margin: 20px auto 0; padding: 13px 16px; border: 1px solid color-mix(in srgb, var(--amber) 40%, var(--border)); border-radius: 10px; color: var(--text); background: color-mix(in srgb, var(--amber) 9%, var(--surface)); font-weight: 600; }
 .legal-copy { display: grid; gap: 16px; max-width: 760px; margin: auto; color: var(--text-light); }
